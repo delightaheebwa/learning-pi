@@ -26,7 +26,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-09-27",
+      "next_review": "paused",
       "feynman": null
     },
     "Shell Navigation & Paths": {
@@ -43,7 +43,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-19",
-      "next_review": "2026-09-02",
+      "next_review": "paused",
       "feynman": null
     },
     "man & Documentation": {
@@ -66,7 +66,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-24",
-      "next_review": "2026-09-07",
+      "next_review": "paused",
       "feynman": null
     },
     "PATH & Program Discovery": {
@@ -83,7 +83,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 1,
       "last_reviewed": "2026-08-24",
-      "next_review": "2026-08-27",
+      "next_review": "paused",
       "feynman": null
     },
     "ls & File Listing": {
@@ -93,7 +93,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-15",
-      "next_review": "2026-08-29",
+      "next_review": "paused",
       "feynman": null
     },
     "Basic File Tools (cat, sort, uniq, head, tail)": {
@@ -110,7 +110,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-19",
-      "next_review": "2026-09-02",
+      "next_review": "paused",
       "feynman": null
     },
     "bat": {
@@ -127,7 +127,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-21",
-      "next_review": "2026-09-04",
+      "next_review": "paused",
       "feynman": null
     },
     "grep": {
@@ -150,7 +150,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 1,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-08-31",
+      "next_review": "paused",
       "feynman": null
     },
     "ripgrep": {
@@ -167,7 +167,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-19",
-      "next_review": "2026-09-02",
+      "next_review": "paused",
       "feynman": null
     },
     "sed (Stream Editor)": {
@@ -190,7 +190,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-25",
-      "next_review": "2026-09-08",
+      "next_review": "paused",
       "feynman": null
     },
     "find": {
@@ -225,7 +225,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-09-04",
+      "next_review": "paused",
       "feynman": null
     },
     "fd": {
@@ -242,7 +242,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 1,
       "last_reviewed": "2026-08-26",
-      "next_review": "2026-08-29",
+      "next_review": "paused",
       "feynman": null
     },
     "awk": {
@@ -252,7 +252,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-18",
-      "next_review": "2026-09-01",
+      "next_review": "paused",
       "feynman": null
     },
     "Pipes (`|`) & Pipeline Composition": {
@@ -262,7 +262,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-18",
-      "next_review": "2026-09-01",
+      "next_review": "paused",
       "feynman": null
     },
     "xargs": {
@@ -279,7 +279,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 1,
       "last_reviewed": "2026-08-27",
-      "next_review": "2026-08-30",
+      "next_review": "paused",
       "feynman": null
     },
     "curl (Web Fetching)": {
@@ -302,7 +302,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-27",
-      "next_review": "2026-09-10",
+      "next_review": "paused",
       "feynman": null
     },
     "jq": {
@@ -319,7 +319,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-26",
-      "next_review": "2026-09-02",
+      "next_review": "paused",
       "feynman": null
     },
     "Shell Redirections & Streams": {
@@ -336,7 +336,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-25",
-      "next_review": "2026-09-08",
+      "next_review": "paused",
       "feynman": {
         "pass": true,
         "date": "2026-08-25"
@@ -356,7 +356,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-19",
-      "next_review": "2026-09-02",
+      "next_review": "paused",
       "feynman": null
     },
     "Shell Loops": {
@@ -366,7 +366,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-17",
-      "next_review": "2026-08-31",
+      "next_review": "paused",
       "feynman": null
     },
     "Command Substitution & Arithmetic": {
@@ -383,7 +383,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-24",
-      "next_review": "2026-09-07",
+      "next_review": "paused",
       "feynman": null
     },
     "Shebang & Script Execution": {
@@ -406,7 +406,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-08-31",
+      "next_review": "paused",
       "feynman": null
     },
     "Background Jobs": {
@@ -423,7 +423,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-20",
-      "next_review": "2026-08-27",
+      "next_review": "paused",
       "feynman": null
     },
     "Signals (Software Interrupts)": {
@@ -446,7 +446,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-09-27",
+      "next_review": "paused",
       "feynman": null
     },
     "Job Control (Ctrl-Z, fg/bg, nohup/disown)": {
@@ -463,7 +463,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-21",
-      "next_review": "2026-08-28",
+      "next_review": "paused",
       "feynman": null
     },
     "SSH: Public-Key Auth & Remote Commands": {
@@ -498,7 +498,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-25",
-      "next_review": "2026-09-08",
+      "next_review": "paused",
       "feynman": null
     },
     "Shell Positional & Special Parameters": {
@@ -515,7 +515,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-26",
-      "next_review": "2026-09-02",
+      "next_review": "paused",
       "feynman": null
     },
     "Process Substitution": {
@@ -538,7 +538,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-08-31",
+      "next_review": "paused",
       "feynman": null
     },
     "Shell Config & Dotfiles": {
@@ -561,7 +561,7 @@
       "consecutive_correct": 2,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-23",
-      "next_review": "2026-08-30",
+      "next_review": "paused",
       "feynman": null
     },
     "File Permissions (ls -l)": {
@@ -578,7 +578,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-24",
-      "next_review": "2026-09-07",
+      "next_review": "paused",
       "feynman": null
     },
     "Wildcards & Globs": {
@@ -595,7 +595,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-25",
-      "next_review": "2026-09-24",
+      "next_review": "paused",
       "feynman": null
     },
     "Bash Quoting": {
@@ -624,7 +624,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-25",
-      "next_review": "2026-09-24",
+      "next_review": "paused",
       "feynman": null
     },
     "Parameter Expansion": {
@@ -641,7 +641,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 1,
       "last_reviewed": "2026-08-27",
-      "next_review": "2026-08-30",
+      "next_review": "paused",
       "feynman": null
     },
     "Shell Built-ins & Process Isolation": {
@@ -664,7 +664,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-09-27",
+      "next_review": "paused",
       "feynman": {
         "pass": true,
         "date": "2026-08-28"
@@ -677,7 +677,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-12",
-      "next_review": "2026-08-19",
+      "next_review": "paused",
       "feynman": null
     },
     "Make: Timestamp Evaluation": {
@@ -687,7 +687,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-19",
-      "next_review": "2026-09-02",
+      "next_review": "paused",
       "feynman": null
     },
     "Make: Dependency Tree Resolution": {
@@ -697,7 +697,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-18",
-      "next_review": "2026-09-01",
+      "next_review": "paused",
       "feynman": null
     },
     "Make Variables (CC, CFLAGS)": {
@@ -707,7 +707,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-08",
-      "next_review": "2026-08-12",
+      "next_review": "paused",
       "feynman": null
     },
     "Clean Targets & .PHONY": {
@@ -717,7 +717,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-08",
-      "next_review": "2026-08-15",
+      "next_review": "paused",
       "feynman": null
     },
     "Git commit message conventions": {
@@ -734,7 +734,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-25",
-      "next_review": "2026-09-08",
+      "next_review": "paused",
       "feynman": null
     },
     "Environment Variables (Shell)": {
@@ -751,7 +751,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-27",
-      "next_review": "2026-09-03",
+      "next_review": "paused",
       "feynman": null
     },
     "Exit Codes & Short-Circuit Control Flow": {
@@ -761,7 +761,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-24",
-      "next_review": "2026-08-28",
+      "next_review": "paused",
       "feynman": null
     },
     "tmux — Sessions, Windows & Panes": {
@@ -771,7 +771,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-24",
-      "next_review": "2026-08-29",
+      "next_review": "paused",
       "feynman": null
     },
     "File Transfers over SSH (scp/rsync/ssh config)": {
@@ -781,7 +781,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-24",
-      "next_review": "2026-08-30",
+      "next_review": "paused",
       "feynman": null
     },
     "less (Pager)": {
@@ -798,7 +798,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-27",
-      "next_review": "2026-09-03",
+      "next_review": "paused",
       "feynman": null
     },
     "Vim Modal Editing": {
@@ -808,7 +808,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-08-31",
+      "next_review": "paused",
       "feynman": null
     },
     "Vim Composable Commands": {
@@ -818,7 +818,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-08-31",
+      "next_review": "paused",
       "feynman": null
     },
     "Vim Buffers & Windows": {
@@ -828,7 +828,7 @@
       "consecutive_correct": 0,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-08-28",
-      "next_review": "2026-08-31",
+      "next_review": "paused",
       "feynman": null
     },
     "Chain Rule for Neural Networks": {
@@ -2688,7 +2688,7 @@
       "consecutive_correct": 1,
       "consecutive_wrong": 0,
       "last_reviewed": "2026-09-24",
-      "next_review": "2026-10-01",
+      "next_review": "paused",
       "feynman": "pass"
     },
     "Eigenvalues & Eigenvectors": {
