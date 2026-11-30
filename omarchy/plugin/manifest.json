@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "local.pi-review",
   "name": "Pi Review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "learning-pi",
   "license": "MIT",
-  "description": "Shows whether the day's pi spaced-repetition review is done. Only visible in the evening window (18:00-03:59).",
+  "description": "Shows the state of the day's pi spaced-repetition review: green when today's review is done, red when a review is overdue, grey when one is due today, hidden when nothing is due.",
   "kinds": ["bar-widget"],
   "entryPoints": {
     "barWidget": "Panel.qml"

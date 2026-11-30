@@ -11,16 +11,29 @@
 #   Session — ...Review — YYYY-MM-DD.md
 # so that filename (not mtime) is the completion signal.
 #
+# The reviews table is Learning System/Core/Attempts.json: any concept row with
+# a dated next_review on or before today is due (rows with next_review
+# "paused" are ignored).
+#
 # Usage:
 #   pi-review-status --json          (default) one JSON object on stdout:
-#     {"date":"YYYY-MM-DD","done":true|false,"visible":true|false,"missed":true|false}
+#     {"date":"YYYY-MM-DD","done":true|false,"visible":true|false,
+#      "missed":true|false,"due":true|false,"overdue":true|false,
+#      "dueCount":N,"overdueCount":N,"state":"done|overdue|due|none",
+#      "show":true|false}
 #   pi-review-status --check DATE    exit 0 if a review exists for DATE, else 1
 #
-#   visible: the evening window (18:00-03:59) when the bar indicator shows.
+#   done:    a Session note for today exists (this calendar date).
+#   due:     at least one review row is due exactly today.
+#   overdue: at least one review row was due before today.
+#   state:   done > overdue > due > none (the bar widget's colour).
+#   show:    state is not "none" (nothing to display when nothing is due).
+#   visible: the evening window (18:00-03:59); kept for the reminder.
 #   missed:  today's review is not done and it is already late (hour >= 23).
 #
 # Test hooks:
 #   LEARNING_SYSTEM_ROOT=/path     override state-root location
+#   REVIEWS_TABLE=/path            override the reviews table location
 #   REVIEW_STATUS_DATE=YYYY-MM-DD  override "today"
 #   REVIEW_STATUS_NOW=HH[:MM]      override the clock's time-of-day
 #
@@ -52,6 +65,8 @@ if (( hour < 0 || hour > 23 )); then
   exit 2
 fi
 
+REVIEWS_TABLE="${REVIEWS_TABLE:-$ROOT/Learning System/Core/Attempts.json}"
+
 # --- does the day's review session note exist? -------------------------------
 review_done() {
   local date=$1
@@ -60,6 +75,43 @@ review_done() {
     return 0
   fi
   return 1
+}
+
+# --- reviews table: what is due? ---------------------------------------------
+# Prints "<due_today> <overdue>" — concepts due exactly today, and concepts
+# whose dated next_review has already passed. Missing table counts as none.
+due_counts() {
+  python3 - "$REVIEWS_TABLE" "$today" <<'PY' 2>/dev/null || printf '0 0\n'
+import json
+import sys
+
+path, today = sys.argv[1], sys.argv[2]
+try:
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+except Exception:
+    print("0 0")
+    raise SystemExit(0)
+
+concepts = data.get("concepts") if isinstance(data, dict) else None
+if not isinstance(concepts, dict):
+    print("0 0")
+    raise SystemExit(0)
+
+due = overdue = 0
+for row in concepts.values():
+    if not isinstance(row, dict):
+        continue
+    nxt = row.get("next_review")
+    # Only a dated next_review can be due; "paused" and null are skipped.
+    if not isinstance(nxt, str) or len(nxt) != 10 or nxt[4] != "-":
+        continue
+    if nxt == today:
+        due += 1
+    elif nxt < today:
+        overdue += 1
+print(due, overdue)
+PY
 }
 
 # --- --check DATE: machine-friendly exit status ------------------------------
@@ -80,10 +132,35 @@ fi
 is_done=false
 if review_done "$today"; then is_done=true; fi
 
+read -r due_count overdue_count <<<"$(due_counts)"
+if [[ ! "$due_count" =~ ^[0-9]+$ ]]; then due_count=0; fi
+if [[ ! "$overdue_count" =~ ^[0-9]+$ ]]; then overdue_count=0; fi
+
 visible=false
 if (( hour >= 18 || hour < 4 )); then visible=true; fi
 
 missed=false
 if [[ "$is_done" == false ]] && (( hour >= 23 )); then missed=true; fi
 
-printf '{"date":"%s","done":%s,"visible":%s,"missed":%s}\n' "$today" "$is_done" "$visible" "$missed"
+due=false
+if (( due_count > 0 )); then due=true; fi
+
+overdue=false
+if (( overdue_count > 0 )); then overdue=true; fi
+
+# Colour state precedence: a completed review wins over anything still due.
+if [[ "$is_done" == true ]]; then
+  state=done
+elif [[ "$overdue" == true ]]; then
+  state=overdue
+elif [[ "$due" == true ]]; then
+  state=due
+else
+  state=none
+fi
+
+show=false
+if [[ "$state" != none ]]; then show=true; fi
+
+printf '{"date":"%s","done":%s,"visible":%s,"missed":%s,"due":%s,"overdue":%s,"dueCount":%d,"overdueCount":%d,"state":"%s","show":%s}\n' \
+  "$today" "$is_done" "$visible" "$missed" "$due" "$overdue" "$due_count" "$overdue_count" "$state" "$show"

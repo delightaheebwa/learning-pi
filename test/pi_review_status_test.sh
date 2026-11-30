@@ -91,6 +91,52 @@ assert_json "missed at 23:00" "$(at 2026-09-28 23:00)" missed true
 assert_json "not missed at 01:00 (new day)" "$(at 2026-09-28 01:00)" missed false
 assert_json "done is never missed" "$(at "$DONE_DATE" 23:00)" missed false
 
+# --- JSON: due / overdue / state (reviews table) ----------------------------
+TABLE="$TMP/Attempts.json"
+cat >"$TABLE" <<'JSON'
+{
+  "concepts": {
+    "Due Today": {"next_review": "2026-10-05"},
+    "Overdue": {"next_review": "2026-10-04"},
+    "Paused": {"next_review": "paused"},
+    "Later": {"next_review": "2026-12-01"}
+  }
+}
+JSON
+export REVIEWS_TABLE="$TABLE"
+
+j="$(at 2026-10-05 10:00)"
+assert_json "due today flagged" "$j" due true
+assert_json "overdue flagged" "$j" overdue true
+assert_json "counts due today" "$j" dueCount 1
+assert_json "counts overdue" "$j" overdueCount 1
+assert_json "overdue outranks due" "$j" state overdue
+assert_json "state is shown" "$j" show true
+
+j="$(at 2026-10-06 10:00)"
+assert_json "yesterday's due date is now overdue" "$j" due false
+assert_json "yesterday's due date still overdue" "$j" overdue true
+
+j="$(at "$DONE_DATE" 10:00)"
+assert_json "done outranks overdue" "$j" state done
+assert_json "done is still shown" "$j" show true
+
+# Only paused or future rows: nothing to show.
+TABLE_NONE="$TMP/Attempts-none.json"
+printf '{"concepts":{"Paused":{"next_review":"paused"},"Later":{"next_review":"2026-12-01"}}}' >"$TABLE_NONE"
+REVIEWS_TABLE="$TABLE_NONE" "$BIN" >"$TMP/none.json"
+j="$(cat "$TMP/none.json")"
+assert_json "nothing due is state none" "$j" state none
+assert_json "nothing due hides the widget" "$j" show false
+assert_json "nothing due counts zero" "$j" dueCount 0
+
+# A missing table must not crash or invent a due item.
+REVIEWS_TABLE="$TMP/no-such-table.json" "$BIN" >"$TMP/missing.json"
+j="$(cat "$TMP/missing.json")"
+assert_json "missing table is state none" "$j" state none
+
+unset REVIEWS_TABLE
+
 # --- invalid input ----------------------------------------------------------
 "$BIN" --check "not-a-date" >/dev/null 2>&1
 [[ $? == 2 ]] && pass "rejects bad date" || fail "should reject bad date"
