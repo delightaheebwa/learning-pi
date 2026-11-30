@@ -70,6 +70,7 @@ The reading mode (benchmark brief, free recall, fixed +1d/+1w/+1m retrieval) lan
 - **Keywords.** The final short list the learner asked for (20 terms) is preserved verbatim in `Knowledge Wiki/raw/sources/2026-11-25 - psychology-of-money - chatgpt-benchmark.md`. No groupings were recorded; connecting stayed with the learner.
 - **Model revision trail.** The ingested Mermaid model matches the ChatGPT-suggested final structure. The earlier ASCII v1 and Mermaid v2 exist only in the shared chat; the raw source note of 2026-11-24 remains the anchor for the ingested model.
 - **Queue reality.** The benchmark row is due today. The 5-slot queue was full with the overdue backlog (46 due reviews on this track) and draws due reviews by daily shuffle, which would have pushed the shot out by days. Fixed on 2026-11-25: a due benchmark session now rides as an extra slot after the cap and never displaces a due mistake or review, so the +1d shot fires today.
+- **Five per shot — 2026-11-30.** A benchmark day now asks only the five questions of the current level band: the low five at +1d, the mid five at +1w, the high five at +1m. The normal review batch waits for the next non-benchmark session; the +1d shot is the low five. A missed question returns as a short re-ask on a later non-benchmark day and never adds a sixth question or moves the ladder dates.
 - **Grading requirement.** A retrieval shot graded against the book needs the PDF attached again — the repo holds only the three verbatim passages, so an unquoted check cannot be grounded.
 
 ---

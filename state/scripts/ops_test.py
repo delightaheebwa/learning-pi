@@ -764,8 +764,8 @@ class TestBenchmarkIntervals(unittest.TestCase):
 class TestBenchmarkCommand(unittest.TestCase):
     """P2: `ops.py benchmark` seeds one ledger session + one row + one shot ladder.
 
-    The per-question results live in the ledger, so a session's 15 answers never
-    become 15 attempts (which would jump the ladder 15 steps)."""
+    The per-question results live in the ledger, so a shot's five answers never
+    become five attempts (which would jump the ladder five steps)."""
 
     HEADER = ("| Concept | Track | Type | Status | Source | Last Reviewed | "
               "Next Review | Last Q Type | Open Question |")
@@ -922,8 +922,9 @@ class TestBenchmarkCommand(unittest.TestCase):
 
 
 class TestBenchmarkQueue(unittest.TestCase):
-    """P2/P4: a due benchmark row is surfaced on its due date as an extra slot
-    beyond the cap — it never displaces a due mistake or review — and the shots
+    """P2/P4: a due benchmark row is surfaced on its due date as the session's
+    only batch — the five questions of its current level band — and normal
+    mistakes/reviews wait for the next non-benchmark session. The shots
     themselves advance the ladder one step per session."""
 
     SESSION = TestBenchmarkCommand.SESSION
@@ -972,6 +973,12 @@ class TestBenchmarkQueue(unittest.TestCase):
         data["concepts"][self.SESSION]["next_review"] = day
         path.write_text(json.dumps(data), encoding="utf-8")
 
+    def _set_shot(self, root, index):
+        path = root / "Learning System" / "Core" / "Attempts.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["concepts"][self.SESSION]["interval_index"] = index
+        path.write_text(json.dumps(data), encoding="utf-8")
+
     def test_due_benchmark_row_enters_the_queue_as_one_slot(self):
         self._seed()
         payload = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
@@ -981,6 +988,9 @@ class TestBenchmarkQueue(unittest.TestCase):
         self.assertEqual(entry["type"], "benchmark")
         self.assertEqual(entry["due_kind"], "review")
         self.assertEqual(entry["next_review"], "2026-11-25")
+        self.assertEqual(entry["benchmark_shot"], 1)
+        self.assertEqual(entry["benchmark_level"], "low")
+        self.assertEqual(entry["benchmark_questions"], 5)
         self.assertEqual(payload["benchmark_extra"], 1)
         self.assertEqual(payload["due_reviews"], 0)
 
@@ -992,27 +1002,110 @@ class TestBenchmarkQueue(unittest.TestCase):
         self.assertEqual(payload["due_reviews"], 0)
         self.assertEqual(payload["benchmark_extra"], 0)
 
-    def test_due_benchmark_rides_beyond_a_full_cap(self):
+    def test_shot_levels_follow_the_day_week_month_ladder(self):
+        root = self._seed()
+        for index, (shot, level) in enumerate(
+                [(1, "low"), (2, "mid"), (3, "high")]):
+            with self.subTest(index=index):
+                self._set_shot(root, index)
+                payload = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
+                entry = payload["queue"][0]
+                self.assertEqual(entry["benchmark_shot"], shot)
+                self.assertEqual(entry["benchmark_level"], level)
+
+    def test_due_benchmark_is_the_only_batch(self):
         root = self._seed()
         self._add_due_concepts(root, 8)
         payload = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
-        # 5 capped due reviews + the benchmark appended beyond the cap.
-        self.assertEqual(len(payload["queue"]), 6)
-        self.assertEqual(payload["due_reviews"], 5)
+        # No normal reviews on a benchmark day: one benchmark entry, five
+        # ledger questions.
+        self.assertEqual(len(payload["queue"]), 1)
+        self.assertEqual(payload["queue"][0]["concept"], self.SESSION)
+        self.assertEqual(payload["due_mistakes"], 0)
+        self.assertEqual(payload["due_reviews"], 0)
         self.assertEqual(payload["benchmark_extra"], 1)
-        self.assertEqual(payload["queue"][-1]["concept"], self.SESSION)
-        self.assertEqual(payload["queue"][-1]["type"], "benchmark")
-        for entry in payload["queue"][:-1]:
-            self.assertNotEqual(entry["type"], "benchmark")
+        self.assertTrue(any("8 due review(s)" in w for w in payload["warnings"]))
 
-    def test_benchmark_never_displaces_a_capped_review(self):
+    def test_due_reviews_return_the_next_non_benchmark_day(self):
         root = self._seed()
         self._add_due_concepts(root, 8)
-        with_bench = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
-        self._set_next_review(root, "2026-12-01")  # control: benchmark not due
-        without_bench = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
-        self.assertEqual([e["concept"] for e in with_bench["queue"][:-1]],
-                         [e["concept"] for e in without_bench["queue"]])
+        on_bench = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
+        self._set_next_review(root, "2026-12-01")  # benchmark no longer due
+        after_bench = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
+        self.assertEqual(len(on_bench["queue"]), 1)
+        self.assertEqual(len(after_bench["queue"]), 5)
+        self.assertTrue(all(e["type"] != "benchmark" for e in after_bench["queue"]))
+
+    def _add_shot_and_miss(self, root, shot_date="2026-11-25", failed=(3,)):
+        ledger_path = root / ops.BENCHMARK_LEDGER_PATH
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+        entry = ledger["sessions"][self.SESSION]
+        entry["shots"].append({
+            "date": shot_date,
+            "shot": 1,
+            "level": "low",
+            "results": [
+                {"idx": q["idx"], "level": q["level"],
+                 "result": "fail" if q["idx"] in failed else "pass",
+                 "confidence": "hunch"}
+                for q in entry["questions"] if q["level"] == "low"
+            ],
+        })
+        ledger_path.write_text(json.dumps(ledger), encoding="utf-8")
+        mistakes = root / ops.MISTAKES_PATH
+        mistakes.write_text("\n".join([
+            "| Date | Concept | Question | Expected | Error Type | Self-Attribution | Status | Retries | Next Retry |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+            f"| {shot_date} | {self.SESSION} | Benchmark question 3 | book answer | structural | "
+            f"[miss: discrimination] missed the framing | active | 0 | 2026-11-26 |",
+        ]) + "\n", encoding="utf-8")
+
+    def test_miss_returns_as_a_reask_on_a_non_benchmark_day(self):
+        root = self._seed()
+        self._add_shot_and_miss(root)
+        self._set_next_review(root, "2026-12-01")  # next shot not due
+        payload = ops._build_queue("aiefs", ops._parse_date("2026-11-27"), 5)
+        entry = payload["queue"][0]
+        self.assertEqual(entry["concept"], self.SESSION)
+        self.assertEqual(entry["type"], "benchmark")
+        self.assertEqual(entry["due_kind"], "mistake")
+        self.assertTrue(entry.get("benchmark_miss"))
+        self.assertEqual([q["idx"] for q in entry["benchmark_miss_questions"]], [3])
+        self.assertEqual(entry["benchmark_miss_questions"][0]["text"], "Benchmark question 3")
+        self.assertNotIn("benchmark_shot", entry)
+        self.assertEqual(payload["due_mistakes"], 1)
+
+    def test_only_active_miss_rows_are_reasked(self):
+        root = self._seed()
+        self._add_shot_and_miss(root, failed=(3, 4))
+        mistakes = root / ops.MISTAKES_PATH
+        header = "| Date | Concept | Question | Expected | Error Type | Self-Attribution | Status | Retries | Next Retry |"
+        sep = "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
+        mistakes.write_text("\n".join([
+            header, sep,
+            f"| 2026-11-25 | {self.SESSION} | Benchmark question 3 | book answer | structural | "
+            f"[miss: discrimination] still open | active | 0 | 2026-11-26 |",
+            f"| 2026-11-25 | {self.SESSION} | Benchmark question 4 | book answer | structural | "
+            f"[miss: execution] retired | graduated | 2 | 2026-12-20 |",
+        ]) + "\n", encoding="utf-8")
+        self._set_next_review(root, "2026-12-01")
+        payload = ops._build_queue("aiefs", ops._parse_date("2026-11-27"), 5)
+        self.assertEqual(
+            [q["idx"] for q in payload["queue"][0]["benchmark_miss_questions"]], [3]
+        )
+
+    def test_a_due_shot_takes_precedence_over_a_miss(self):
+        root = self._seed()
+        self._add_shot_and_miss(root, shot_date="2026-11-25")
+        self._set_shot(root, 1)  # shot 1 recorded → shot 2 is next
+        self._set_next_review(root, "2026-11-26")
+        payload = ops._build_queue("aiefs", ops._parse_date("2026-11-26"), 5)
+        entry = payload["queue"][0]
+        self.assertEqual(entry["due_kind"], "review")
+        self.assertEqual(entry["benchmark_shot"], 2)
+        self.assertEqual(entry["benchmark_level"], "mid")
+        self.assertNotIn("benchmark_miss_questions", entry)
+        self.assertTrue(any("deferred 1 due mistake(s)" in w for w in payload["warnings"]))
 
     def test_one_shot_advances_the_ladder_once(self):
         root = self._seed()
@@ -1022,7 +1115,7 @@ class TestBenchmarkQueue(unittest.TestCase):
                            .read_text(encoding="utf-8"))["concepts"][self.SESSION]
         self.assertEqual(entry["interval_index"], 1)
         self.assertEqual(entry["next_review"], "2026-12-02")  # +7d
-        self.assertEqual(len(entry["attempts"]), 1)  # one attempt, not 15
+        self.assertEqual(len(entry["attempts"]), 1)  # one attempt, not one per question
         ledger = json.loads((root / ops.BENCHMARK_LEDGER_PATH).read_text(encoding="utf-8"))
         self.assertEqual(ledger["sessions"][self.SESSION]["shots"], [])  # results are ledger data
 

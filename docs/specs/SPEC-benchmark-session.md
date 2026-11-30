@@ -30,7 +30,9 @@ The brief contains exactly four parts, in this order:
    true/false. Mid and high questions are written at the level and cue-style
    of real use ("retrieve in the way you will use it", Sung #42/#102): real
    scenarios, real decisions, not trivia recognition. Stated targets: 90% low /
-   80% mid / 70% high, answered from memory.
+   80% mid / 70% high, answered from memory. The retrieval plan asks five per
+   shot: the low five at +1 day, the mid five at +1 week, the high five at
+   +1 month.
 4. **Keyword list.** The minimal necessary set of plain keywords from the
    scoped text. No groupings, no relations, no connections — the learner does
    the grouping and connecting themselves (the user was explicit about this,
@@ -72,8 +74,8 @@ Hard rules:
 
 ## Boundaries
 
-- Always: 15 questions exactly (5/5/5); free-recall format only; brief is a
-  single turn.
+- Always: 15 questions exactly (5/5/5), retrieved five per level band on the
+  +1d/+1w/+1m shots; free-recall format only; brief is a single turn.
 - Ask first: changing the 5/5/5 counts or the 90/80/70 targets.
 - Never: generate questions from general knowledge of a title; reveal
   mechanisms/answers in the brief; group the keywords for the learner.

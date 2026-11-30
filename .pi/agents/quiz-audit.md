@@ -91,7 +91,11 @@ present they must describe the item, not replace the question text.
 12. **Read-flow retrieval.** In a read-flow retrieval session the batch follows the free-recall
     dump and its confidence marks; it is not shown while the learner is still dumping. It must not
     reveal answers, carry a cueing figure, or grade before the learner has attempted every question
-    and rated confidence. The no-MCQ rule and the no-cueing rules apply unchanged.
+    and rated confidence. The no-MCQ rule and the no-cueing rules apply unchanged. A **benchmark
+    shot** (the five ledger questions of its current level band) and a **benchmark miss re-ask**
+    (`benchmark_miss_questions`) are exempt from rule 4's operational-coverage composition and from
+    the qualitative-trace requirement: the ledger questions are asked as written. The no-MCQ,
+    no-cue, and generate-before-feedback rules still apply.
 
 ## Output
 

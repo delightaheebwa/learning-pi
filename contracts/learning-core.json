@@ -1,7 +1,7 @@
 {
   "_comment": "Machine-readable learning-behavior contract. Each invariant has an ID, a severity, and the test-name substrings that must have at least one passing test. learn-check fails if an active invariant has no passing test, or if a listed test name matches nothing. Changing behavior means editing this file AND its tests AND the implementation together (the 'revise door' — see CONTRACT.md).",
-  "version": 15,
-  "updated": "2026-11-25",
+  "version": 16,
+  "updated": "2026-11-30",
   "invariants": [
     {
       "id": "G-grade-requires-agreeing-audit",
@@ -1050,18 +1050,20 @@
     {
       "id": "R-benchmark-fixed-shots",
       "severity": "hard",
-      "statement": "Benchmark sessions run the fixed +1-day/+7-day/+30-day ladder: each shot records one attempt that advances the ladder exactly one step regardless of result, a miss re-appears through a `[miss: …]` Mistakes row without moving the dates, and the third recorded shot graduates the session. A due benchmark session is always surfaced: it rides in the review queue as an extra slot after the cap and never displaces a due mistake or review.",
+      "statement": "Benchmark sessions run the fixed +1-day/+7-day/+30-day ladder: each shot asks the five ledger questions of its level band (low at +1d, mid at +1w, high at +1m) and records one attempt that advances the ladder exactly one step regardless of result. A miss re-appears through a `[miss: …]` Mistakes row as a short re-ask on the next non-benchmark session without moving the dates, and the re-ask records no new shot or attempt; the third recorded shot graduates the session. A due benchmark shot is always surfaced: it is the session's only batch, so due mistakes and reviews wait for the next non-benchmark session, and at most one benchmark session is asked per review. A benchmark batch is exempt from the review batch's operational-coverage and trace composition rules; the ledger questions are asked as written.",
       "tests": [
         "resources: benchmark shots are a fixed ladder with one attempt per shot and miss rows",
-        "resources: due benchmark sessions ride as an extra queue slot on the due date"
+        "resources: a due benchmark session is the session's only batch",
+        "resources: benchmark misses return as a re-ask without advancing the ladder",
+        "resources: benchmark batches are exempt from operational-coverage composition"
       ]
     },
     {
       "id": "R-benchmark-isolation",
       "severity": "policy",
-      "statement": "Benchmark scheduling never alters the other four types' ladders and vice versa: the 2-consecutive-correct graduation rule applies to the other four types only, a benchmark shot records one `Attempts.json` attempt for the whole session rather than 15, and a question's level label is record-only data in the benchmark ledger, never a scheduling input.",
+      "statement": "Benchmark scheduling never alters the other four types' ladders and vice versa: the 2-consecutive-correct graduation rule applies to the other four types only, a benchmark shot records one `Attempts.json` attempt for the whole session rather than one per question, and a question's level label selects its shot band (low at +1d, mid at +1w, high at +1m) but never the ladder dates or another type's schedule.",
       "tests": [
-        "resources: benchmark scheduling is isolated from the other four types and is record-only"
+        "resources: benchmark scheduling is isolated from the other four types and each shot band is five questions"
       ]
     },
     {

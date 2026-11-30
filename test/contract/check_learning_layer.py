@@ -847,8 +847,10 @@ def check_resources(root: Path) -> None:
             read_skill_text,
             (
                 "+1d / +1w / +1m dates are fixed",
-                "a miss re-appears at the next shot without resetting the clock",
+                "a miss re-appears on the next non-benchmark day without resetting the clock",
                 "third shot graduates",
+                "ask the shot's five questions",
+                "benchmark shot is the session's only batch",
             ),
         ),
     )
@@ -863,16 +865,39 @@ def check_resources(root: Path) -> None:
     else:
         ok("resources: benchmark shots are a fixed ladder with one attempt per shot and miss rows")
 
+    benchmark_miss_sources = (
+        (
+            "review-session-audit.md",
+            review_session_text,
+            ("no new `Attempts.json` attempt", "no new ledger shot", "no ladder advance"),
+        ),
+        (
+            "learning-read/SKILL.md",
+            read_skill_text,
+            ("benchmark_miss_questions", "no ladder advance"),
+        ),
+    )
+    missing_benchmark_miss = [
+        f"{name}: {needle}"
+        for name, text, needles in benchmark_miss_sources
+        for needle in needles
+        if needle.lower() not in text.lower()
+    ]
+    if missing_benchmark_miss:
+        fail(f"resources: benchmark miss re-ask rule(s) missing: {missing_benchmark_miss}")
+    else:
+        ok("resources: benchmark misses return as a re-ask without advancing the ladder")
+
     benchmark_iso_sources = (
         (
             "review-session-audit.md",
             review_session_text,
-            ("fixed and result-agnostic", "applies to the other four types only", "never shortens, extends, or resets"),
+            ("fixed and result-agnostic", "applies to the other four types only", "never shortens, extends, or resets", "selects that shot band"),
         ),
         (
             "review-clerk.md",
             review_clerk_text,
-            ("never recorded as 15 attempts", "not in `Attempts.json`", "never move the 1/7/30 dates"),
+            ("never recorded as five attempts", "not in `Attempts.json`", "never move the 1/7/30 dates"),
         ),
     )
     missing_benchmark_iso = [
@@ -884,7 +909,7 @@ def check_resources(root: Path) -> None:
     if missing_benchmark_iso:
         fail(f"resources: benchmark isolation rule(s) missing: {missing_benchmark_iso}")
     else:
-        ok("resources: benchmark scheduling is isolated from the other four types and is record-only")
+        ok("resources: benchmark scheduling is isolated from the other four types and each shot band is five questions")
 
     benchmark_report_sources = (
         (
@@ -917,14 +942,15 @@ def check_resources(root: Path) -> None:
         ok("resources: the review flow routes benchmark entries to the reading retrieval procedure")
 
     benchmark_surface_needles = (
-        "rides as an extra slot after the queue cap",
-        "never displaces a due mistake or review",
+        "is the session's only batch",
+        "due mistakes and reviews wait for the next",
+        "at most one benchmark session per review",
     )
     missing_benchmark_surface = [n for n in benchmark_surface_needles if n.lower() not in skill_text.lower()]
     if missing_benchmark_surface:
         fail(f"resources: learning-system/SKILL.md missing benchmark queue-surface rule(s): {missing_benchmark_surface}")
     else:
-        ok("resources: due benchmark sessions ride as an extra queue slot on the due date")
+        ok("resources: a due benchmark session is the session's only batch")
 
     quiz_read_needles = ("Read-flow retrieval", "not shown while the learner is still dumping", "rated confidence")
     missing_quiz_read = [n for n in quiz_read_needles if n.lower() not in quiz_text.lower()]
@@ -932,6 +958,16 @@ def check_resources(root: Path) -> None:
         fail(f"resources: quiz-audit.md missing read-flow retrieval rule(s): {missing_quiz_read}")
     else:
         ok("resources: quiz-audit enforces the read-flow retrieval order (rule 12)")
+
+    benchmark_quiz_needles = (
+        "exempt from rule 4's operational-coverage composition",
+        "ledger questions are asked as written",
+    )
+    missing_benchmark_quiz = [n for n in benchmark_quiz_needles if n.lower() not in quiz_text.lower()]
+    if missing_benchmark_quiz:
+        fail(f"resources: quiz-audit.md missing benchmark-batch rule(s): {missing_benchmark_quiz}")
+    else:
+        ok("resources: benchmark batches are exempt from operational-coverage composition")
 
 
 def check_contract(root: Path, test_outputs: list[Path]) -> None:

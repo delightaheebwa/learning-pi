@@ -702,14 +702,19 @@ model. The machine-readable invariants and their tagged tests live in
 - **R-read-no-interrogation** *(policy)* — the reading flow runs no triage
   tables, attacks, hint ladder, repair mode, or graduation clones.
 - **R-benchmark-fixed-shots** *(hard)* — benchmark sessions run the fixed
-  +1d/+1w/+1m ladder; one attempt per shot regardless of result; a miss
-  re-appears via a `[miss: …]` Mistakes row without moving the dates; the third
-  shot graduates the session. A due benchmark session is always surfaced in the
-  review queue as an extra slot beyond the cap, never displacing a due mistake
-  or review.
+  +1d/+1w/+1m ladder; each shot asks the five ledger questions of its level band
+  (low at +1d, mid at +1w, high at +1m) and records one attempt regardless of
+  result; a miss re-appears via a `[miss: …]` Mistakes row as a short re-ask on
+  the next non-benchmark session without moving the dates, and the re-ask
+  records no new shot or attempt; the third shot graduates the session. A due
+  benchmark shot is always surfaced: it is the session's only batch, so due
+  mistakes and reviews wait for the next non-benchmark session, and at most one
+  benchmark session is asked per review. A benchmark batch is exempt from the
+  review batch's operational-coverage and trace composition rules; the ledger
+  questions are asked as written.
 - **R-benchmark-isolation** *(policy)* — benchmark scheduling never alters the
-  other four types' ladders and vice versa; the level label is record-only data,
-  never a scheduling input.
+  other four types' ladders and vice versa; a question's level label selects its
+  shot band but never the ladder dates or another type's schedule.
 - **R-score-report-matches** *(hard)* — a benchmark session note's per-level
   score report is recomputed from the ledger's shot records; any mismatch is an
   `ISSUES` verdict.

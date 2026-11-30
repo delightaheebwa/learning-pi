@@ -19,7 +19,7 @@ Read the stance in `APPEND_SYSTEM.md`. Where this skill and the stance disagree,
 6. **Quoted check.** Return the itemized check against the attached text, with a source quote for every wrong or missing item.
 7. **Model presentation.** The learner presents their mental model in any form. Do not restate it and do not redraw it.
 8. **Diagnosis.** Return `right`, `wrong`, `missing`, and `misplaced` relations with quotes. Supply no corrected version.
-9. **Close.** Record what was read, the benchmark, and the trajectory. Retrieval shots run at +1 day, +1 week, and +1 month.
+9. **Close.** Record what was read, the benchmark, and the trajectory. Retrieval shots run at +1 day, +1 week, and +1 month; each shot asks five questions (its low, mid, or high band).
 
 ## Turn kinds
 
@@ -39,7 +39,7 @@ Any other kind, or a missing kind, is withheld with `FOUNDATION_INCOMPLETE` and 
 | `benchmark-session` | Session brief: stop point, outcome, 5 low / 5 mid / 5 high questions, plain keywords | `docs/specs/SPEC-benchmark-session.md` |
 | `free-recall` | Closed-book dump, confidence before feedback, quoted check | `docs/specs/SPEC-free-recall.md` |
 | `model-diagnose` | Model presentation and grounded diagnosis, never a rewrite | `docs/specs/SPEC-model-diagnose.md` |
-| `benchmark-retrieval` | Fixed +1d / +1w / +1m shots, misses re-appear, scores vs 90 / 80 / 70 | `docs/specs/SPEC-benchmark-retrieval.md` |
+| `benchmark-retrieval` | Fixed +1d / +1w / +1m shots of five per level band (low/mid/high), misses re-appear, scores vs 90 / 80 / 70 | `docs/specs/SPEC-benchmark-retrieval.md` |
 
 ## Procedures
 
@@ -54,7 +54,7 @@ One `[[TURN:claims]]` turn with `turn_kind:"plan"`, then stop until the learner 
 3. **Benchmark.** Exactly 15 questions: 5 low (recall/understand), 5 mid (apply), 5 high (evaluate/judge). Free recall only: no MCQ, no true/false. Mid and high are written at the level and cue-style of real use, real scenarios and decisions, not trivia. Label each on its own line, starting the line with its level so the labels stay greppable: `Low: ...`, `Mid: ...`, `High: ...`. Targets, from memory: 90% low, 80% mid, 70% high.
 4. **Keywords.** The minimal necessary set of plain keywords from the scoped text. A flat list: no groupings, no relations, no connections. The learner does the connecting.
 
-State the retrieval dates in one line: the benchmark returns at +1 day, +1 week, and +1 month.
+State the retrieval plan in one line: the benchmark returns five questions per shot — the low five at +1 day, the mid five at +1 week, the high five at +1 month.
 
 No attached text: ask for the text and stop. Never generate questions from general knowledge of a title. No teaching in the brief: no answers, no explanations, no content summaries; gist-level orientation only.
 
@@ -95,13 +95,15 @@ The forbidden move: pi never rewrites, redraws, restates in cleaner prose, or "c
 
 A benchmark session runs inside the review flow, not the reading flow. When a queue entry's `type` is `benchmark`, its concept name is the benchmark-ledger key and the session replaces the standard discriminative item:
 
-1. **Dump and confidence.** Open with the Free recall procedure above, cited not restated: closed book, no interruption, confidence marks per dumped item, then the quoted check over the session's scoped material.
-2. **Ledger questions.** Read the 15 questions from `Learning System/Core/🎯 Benchmarks.json` under the entry's concept name, level labels included. Ask them as written. Never invent, reword, or substitute a question; a missing ledger entry is reported and stops the session.
-3. **One batch.** Ask all 15 in one `[[TURN:quiz]]` with `qtype:"free-recall"`. No answer, cue, hint, or grading before the learner has attempted every question and rated confidence.
-4. **Grade.** Grade per question against the ledger's `source` and `scope`, then return the quoted check with a source quote for every miss and `sure`-but-wrong answers flagged as priority gaps.
-5. **Score report.** Close with the hit rate per level (low, mid, high) against this shot's 90/80/70 targets, plus the trajectory across the shots taken so far.
+1. **Which batch.** A `due_kind:"review"` entry is a shot: run steps 2–7. A `due_kind:"mistake"` entry is a missed question returning on a non-benchmark day: ask only its `benchmark_miss_questions` in one `qtype:"free-recall"` batch, grade them, and close. No dump, no shot, no ladder advance.
+2. **Dump and confidence (shot only).** Open with the Free recall procedure above, cited not restated: closed book, no interruption, confidence marks per dumped item, then the quoted check over the session's scoped material.
+3. **Ledger questions (shot only).** Read the ledger entry under the concept name and select the five questions whose `level` matches the queue entry's `benchmark_level`: `low` at +1d, `mid` at +1w, `high` at +1m. The digest also carries `benchmark_shot` (1/2/3). Ask those five as written. Never invent, reword, or substitute a question; a missing ledger entry is reported and stops the session.
+4. **One batch.** Ask the shot's five questions, or the miss entry's `benchmark_miss_questions`, in one `[[TURN:quiz]]` with `qtype:"free-recall"`. No answer, cue, hint, or grading before the learner has attempted every question and rated confidence.
+5. **Benchmark day only.** A due benchmark shot is the session's only batch. Do not add due mistakes, due reviews, composite scenarios, decoys, perturbations, or clones to it; they wait for the next non-benchmark session. Ask at most one benchmark session per review.
+6. **Grade.** Grade per question against the ledger's `source` and `scope`, then return the quoted check with a source quote for every miss and `sure`-but-wrong answers flagged as priority gaps.
+7. **Score report (shot only).** Close with the hit rate for this shot's level against that level's 90/80/70 target, plus the trajectory across the shots taken so far.
 
-The +1d / +1w / +1m dates are fixed. A miss re-appears at the next shot without resetting the clock, and the third shot graduates the session. Benchmark items are exempt from the concept/design clone mandate; that exemption is type-gated and otherwise unchanged.
+The +1d / +1w / +1m dates are fixed. A miss re-appears on the next non-benchmark day without resetting the clock, and the third shot graduates the session. Benchmark items are exempt from the concept/design clone mandate; that exemption is type-gated and otherwise unchanged.
 
 At reading-session close (pipeline step 9), dispatch the `clerk` with the session name, the session date, and the 15-question JSON. The clerk seeds the retrieval track with `ops.py benchmark "<session name>" --date <session date> --questions-file <path>`, writes the session note, and commits state.
 

@@ -16,7 +16,7 @@ review.
 | `benchmark-session` | Declare reading + attached text → stop point, outcome definition, 5 low / 5 mid / 5 high grounded questions written at use-level with real cues, plain keyword list | `read-gate` |
 | `free-recall` | Closed-book dump after reading and at every retrieval session; checked against source; confidence-rated; feedback only after full generation | `read-gate` |
 | `model-diagnose` | Learner presents mental model → grounded diagnosis of wrong/missing/misplaced; learner redraws; pi never rewrites the model | `read-gate` |
-| `benchmark-retrieval` | +1d / +1w / +1m fixed shots (misses re-appear, never reset), free recall + benchmark questions, scores tracked vs 90/80/70 | `benchmark-session`, `free-recall` |
+| `benchmark-retrieval` | +1d / +1w / +1m fixed shots of five level-band questions (low / mid / high; misses re-appear, never reset), free recall, scores tracked vs 90/80/70 | `benchmark-session`, `free-recall` |
 
 Build order: `read-gate` → `benchmark-session`, `free-recall`, `model-diagnose`
 (three independent branches) → `benchmark-retrieval`.

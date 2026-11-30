@@ -41,8 +41,9 @@ Usage:
                                    schedule). --qtype is
                                    validated against the enum (legacy aliases are
                                    normalized; unknown values are rejected). --level
-                                   tags the question difficulty (record-only) and is
-                                   validated as low|mid|high. --targets
+                                   tags the question difficulty and is validated as
+                                   low|mid|high (for `benchmark` it selects the shot
+                                   band; otherwise it is record-only). --targets
                                    records the knowledge-graph ids (n_… propositions /
                                    arg_… chains) the item retrieved; ids must be
                                    well-formed AND live in the graph ledger (a
@@ -55,7 +56,9 @@ Usage:
                                    (source, scope, level-tagged questions) to the benchmark
                                    ledger (`Core/🎯 Benchmarks.json`), create its `benchmark`
                                    Active Concepts row, and seed the Attempts.json shot ladder
-                                   at interval_index 0 with next_review = date + 1 day. Idempotent
+                                   at interval_index 0 with next_review = date + 1 day. Each
+                                   shot asks the five questions of one level band: low at
+                                   +1d, mid at +1w, high at +1m. Idempotent
                                    for the same name+date; a different date for an existing
                                    name is rejected — the 1/7/30 shot dates never move.
                                    File shape: {"source": "...", "scope": "...",
@@ -205,9 +208,12 @@ TRANSFER_Q_TYPES = {"transfer", "transfer-near", "transfer-far", "novel", "error
 TRANSFER_FAR_Q_TYPES = {"transfer-far", "novel"}
 EXPLAIN_BACK_Q_TYPES = {"explain-back", "explain_back"}
 CONFIDENCE_LEVELS = ("sure", "hunch", "no-idea")
-# Per-question difficulty label for benchmark shots (P1). Record-only: a level
-# never influences scheduling, question choice, or any computed value.
+# Per-question difficulty label for benchmark shots. For every other type it is
+# record-only. A benchmark level selects the shot band, in ladder order: low at
+# +1d, mid at +1w, high at +1m. It never moves a date or another type's schedule.
 LEVELS = ("low", "mid", "high")
+BENCHMARK_SHOT_LEVELS = ("low", "mid", "high")
+BENCHMARK_QUESTIONS_PER_SHOT = 5
 
 
 def normalize_qtype(qtype):
@@ -548,6 +554,76 @@ def _load_benchmark_ledger() -> tuple:
     data = json.loads(p.read_text(encoding="utf-8"))
     data.setdefault("sessions", {})
     return data, p
+
+
+def _benchmark_miss_questions(session: str, shot_date: str) -> list:
+    """Failed ledger questions for a benchmark miss row.
+
+    A miss row carries the shot's date. The ledger's shot record is the source
+    of truth for which questions failed, so the re-ask on the next
+    non-benchmark day reads the exact question text instead of re-deriving it
+    from prose. Supports `results` (preferred) and `questions` as the shot's
+    per-question list; each entry carries `idx`, `result`/`verdict`/`pass`,
+    and optionally `level` and `text`."""
+    data, _ = _load_benchmark_ledger()
+    entry = (data.get("sessions") or {}).get(session) or {}
+    by_idx = {}
+    for n, q in enumerate(entry.get("questions") or [], 1):
+        if isinstance(q, dict):
+            try:
+                by_idx[int(q.get("idx", n))] = q
+            except (TypeError, ValueError):
+                continue
+    shots = [s for s in (entry.get("shots") or []) if isinstance(s, dict)]
+    target = None
+    if shot_date:
+        target = next(
+            (s for s in reversed(shots) if str(s.get("date") or "") == shot_date), None
+        )
+    if target is None and shots:
+        target = shots[-1]
+    if target is None:
+        return []
+    rows = target.get("results")
+    if rows is None:
+        rows = target.get("questions")
+    missed = []
+    for r in rows or []:
+        if not isinstance(r, dict):
+            continue
+        result = str(r.get("result") or r.get("verdict") or "").strip().lower()
+        passed = r.get("pass")
+        if result not in ("fail", "miss", "missed") and passed is not False:
+            continue
+        try:
+            idx = int(r.get("idx") or 0)
+        except (TypeError, ValueError):
+            continue
+        q = by_idx.get(idx) or {}
+        missed.append({
+            "idx": idx,
+            "level": str(r.get("level") or q.get("level") or "").strip().lower(),
+            "text": str(q.get("text") or r.get("text") or "").strip(),
+        })
+    missed = [m for m in missed if m["text"]]
+    # Re-ask only the questions still carried by an active/review Mistakes row
+    # for this shot; a question already retired stays out of the batch.
+    wanted = {
+        str(r.get("question") or "").strip()
+        for r in _mistakes_rows()
+        if r.get("concept") == session
+        and r.get("status") in ("active", "review")
+        and str(r.get("date") or "") == shot_date
+        and str(r.get("question") or "").strip()
+    }
+    if wanted:
+        selected = [
+            m for m in missed
+            if any(m["text"] == w or m["text"] in w or w in m["text"] for w in wanted)
+        ]
+        if selected:
+            missed = selected
+    return missed
 
 
 def _load_benchmark_questions(path: str) -> dict:
@@ -928,7 +1004,7 @@ def _queue_entry(row: dict, attempts: dict, due_kind: str, mistake=None) -> dict
         has_transfer = any(a.get("q_type") in TRANSFER_Q_TYPES for a in hist)
         if not has_transfer and len(hist) >= 3 and len(hist) % 3 == 0:
             qtype = "transfer-far"
-    return {
+    entry = {
         "concept": name,
         # For a `benchmark` row the concept name IS the benchmark-ledger session
         # key, so the session loads its questions from the ledger instead of
@@ -947,6 +1023,24 @@ def _queue_entry(row: dict, attempts: dict, due_kind: str, mistake=None) -> dict
         "prereq": (mistake or {}).get("prereq") or "",
         "source_excerpt": _concept_excerpt(name, row.get("notes", "")),
     }
+    if ctype.strip().lower() == "benchmark":
+        if due_kind == "mistake":
+            # A miss returns on the next non-benchmark day as a short re-ask,
+            # never as a shot: the ladder dates do not move.
+            entry["benchmark_miss"] = True
+            entry["benchmark_miss_questions"] = _benchmark_miss_questions(
+                name, (mistake or {}).get("date", "")
+            )
+        else:
+            # interval_index is the shot already recorded: 0 → +1d (low),
+            # 1 → +1w (mid), 2 → +1m (high). Clamp at the final band because
+            # the index itself clamps at the end of the ladder.
+            shot = int(e.get("interval_index") or 0)
+            shot = max(0, min(shot, len(BENCHMARK_SHOT_LEVELS) - 1))
+            entry["benchmark_shot"] = shot + 1
+            entry["benchmark_level"] = BENCHMARK_SHOT_LEVELS[shot]
+            entry["benchmark_questions"] = BENCHMARK_QUESTIONS_PER_SHOT
+    return entry
 
 
 def _build_queue(track: str, day: date, slots: int = 5) -> dict:
@@ -982,14 +1076,12 @@ def _build_queue(track: str, day: date, slots: int = 5) -> dict:
             break
 
     # Remaining slots: due reviews from Attempts.json (scheduler truth).
-    # Benchmark sessions are collected separately: they never take a standard
-    # slot and are always appended after the cap, so a fixed 1/7/30 shot is
-    # surfaced on its due date even when the review backlog is full.
+    # Benchmark sessions are collected separately: when one is due it becomes
+    # the session's only batch, so a fixed 1/7/30 shot is surfaced on its due
+    # date even when the review backlog is full.
     candidates = []
     benchmarks = []
     for name, row in track_rows.items():
-        if name in seen:
-            continue
         e = attempts.get(name)
         if not e:
             if (_parse_date(row.get("next_review")) or date.max) <= day:
@@ -998,8 +1090,10 @@ def _build_queue(track: str, day: date, slots: int = 5) -> dict:
         nr = _parse_date(e.get("next_review"))
         if nr and nr <= day:
             if (e.get("type") or "").strip().lower() == "benchmark":
+                # A pending miss row must not shadow the shot: a benchmark
+                # row added to `seen` as a mistake is still collected here.
                 benchmarks.append((name, row, e))
-            else:
+            elif name not in seen:
                 candidates.append((name, row, e))
 
     rng = random.Random(f"{track}:{day.isoformat()}")
@@ -1008,18 +1102,36 @@ def _build_queue(track: str, day: date, slots: int = 5) -> dict:
         candidates, keyfn=lambda t: _source_key(t[1]),
         initial_key=_source_key(due_mistakes[-1][1]) if due_mistakes else None)
 
-    queue = [_queue_entry(row, attempts, "mistake", m) for m, row in due_mistakes]
-    for name, row, _e in ordered[:max(0, slots - len(queue))]:
-        queue.append(_queue_entry(row, attempts, "review"))
-
-    # Due benchmark sessions ride after the cap: never displacing a due
-    # mistake or review, always surfaced on their due date. Deterministic
-    # order (next_review, then name) so a digest is reproducible.
-    for name, row, _e in sorted(
-        benchmarks, key=lambda t: ((t[2].get("next_review") or ""), t[0])
-    ):
-        queue.append(_queue_entry(row, attempts, "review"))
-    benchmark_extra = len(benchmarks)
+    if benchmarks:
+        # A benchmark day asks only the benchmark session: the five questions
+        # of its current shot (low at +1d, mid at +1w, high at +1m). Due
+        # mistakes and reviews wait for the next non-benchmark session. One
+        # benchmark session per review, earliest due first, so the batch stays
+        # five questions.
+        pending = sorted(
+            benchmarks, key=lambda t: ((t[2].get("next_review") or ""), t[0])
+        )
+        chosen = pending[0]
+        queue = [_queue_entry(chosen[1], attempts, "review")]
+        for name, _row, _e in pending[1:]:
+            notes.append(
+                f"benchmark session '{name}' is due but deferred to the next benchmark day"
+            )
+        if due_mistakes or candidates:
+            notes.append(
+                f"benchmark day — deferred {len(due_mistakes)} due mistake(s) and "
+                f"{len(candidates)} due review(s) to the next non-benchmark session"
+            )
+        due_mistakes_count = 0
+        due_reviews_count = 0
+        benchmark_extra = 1
+    else:
+        queue = [_queue_entry(row, attempts, "mistake", m) for m, row in due_mistakes]
+        for name, row, _e in ordered[:max(0, slots - len(queue))]:
+            queue.append(_queue_entry(row, attempts, "review"))
+        due_mistakes_count = len(due_mistakes)
+        due_reviews_count = len(queue) - len(due_mistakes)
+        benchmark_extra = 0
 
     # Drift: Active Concepts next_review vs Attempts.json (scheduler truth).
     for name, row in track_rows.items():
@@ -1032,8 +1144,8 @@ def _build_queue(track: str, day: date, slots: int = 5) -> dict:
 
     return {
         "track": track, "date": day.isoformat(),
-        "due_mistakes": len(due_mistakes),
-        "due_reviews": len(queue) - len(due_mistakes) - benchmark_extra,
+        "due_mistakes": due_mistakes_count,
+        "due_reviews": due_reviews_count,
         "benchmark_extra": benchmark_extra,
         "slots": slots, "queue": queue, "warnings": notes,
     }
@@ -1071,16 +1183,23 @@ def do_queue(track: str, day: date, slots: int = 5, as_json: bool = False,
 def _print_queue_table(payload: dict) -> None:
     q = payload["queue"]
     extra = payload.get("benchmark_extra", 0)
-    bench = f" + {extra} due benchmark" if extra else ""
-    print(f"REVIEW QUEUE — track {payload['track']} — {payload['date']}    "
-          f"({payload['slots']} slot(s){bench}: {payload['due_mistakes']} due mistake(s), "
-          f"{payload['due_reviews']} due review(s))")
+    if extra:
+        shape = (f"benchmark day — {extra} benchmark session(s), "
+                 f"{BENCHMARK_QUESTIONS_PER_SHOT} questions only")
+    else:
+        shape = (f"{payload['slots']} slot(s): {payload['due_mistakes']} due mistake(s), "
+                 f"{payload['due_reviews']} due review(s)")
+    print(f"REVIEW QUEUE — track {payload['track']} — {payload['date']}    ({shape})")
     if not q:
         print("(nothing due — no mistakes or reviews on or before today)")
     for i, e in enumerate(q, 1):
         tail = f"mastery {e['mastery']:.2f}"
         if e["due_kind"] == "mistake":
             tail += f" · error_type {e['error_type']}"
+        if e["type"] == "benchmark":
+            tail += (f" · shot {e.get('benchmark_shot', '?')}/3 "
+                     f"({e.get('benchmark_level', '?')}, "
+                     f"{e.get('benchmark_questions', BENCHMARK_QUESTIONS_PER_SHOT)} questions)")
         print(f"{i}. [{e['due_kind']}] {e['concept']} — {e['type']} · {e['source']} · "
               f"last Q {e['last_q_type'] or '—'} → ask {e['question_type']} · {tail}")
         if e.get("prereq"):
@@ -1099,8 +1218,9 @@ def do_benchmark(session: str, day: str, questions_file: str, track: str = "aief
     One Active Concepts row per session (`Type benchmark`) plus one Attempts.json
     entry at interval_index 0 with next_review = date + 1 day, so the +1/+7/+30
     shots fire and each shot advances the ladder exactly one step whatever the
-    result. The 15 per-question results live in the ledger's `shots`, never as 15
-    attempts — that would jump the index 15 steps inside one session."""
+    result. The shot's per-question results live in the ledger's `shots`, never
+    as one Attempts.json attempt per question — that would jump the index once
+    per answer inside one session."""
     session = (session or "").strip()
     if not session:
         print("BENCHMARK FAILED: session name is required")
