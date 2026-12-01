@@ -83,7 +83,45 @@
           "text": "If you were teaching someone how to manage money, how would the introduction change the way you approach that task?"
         }
       ],
-      "shots": []
+      "shots": [
+        {
+          "date": "2026-12-01",
+          "shot": 1,
+          "level": "low",
+          "results": [
+            {
+              "idx": 1,
+              "level": "low",
+              "result": "pass",
+              "confidence": null
+            },
+            {
+              "idx": 2,
+              "level": "low",
+              "result": "pass",
+              "confidence": null
+            },
+            {
+              "idx": 3,
+              "level": "low",
+              "result": "pass",
+              "confidence": null
+            },
+            {
+              "idx": 4,
+              "level": "low",
+              "result": "pass",
+              "confidence": null
+            },
+            {
+              "idx": 5,
+              "level": "low",
+              "result": "fail",
+              "confidence": null
+            }
+          ]
+        }
+      ]
     }
   }
 }

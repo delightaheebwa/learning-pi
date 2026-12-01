@@ -3979,12 +3979,21 @@
     },
     "Psychology of Money (Introduction) — benchmark": {
       "type": "benchmark",
-      "attempts": [],
-      "interval_index": 0,
+      "attempts": [
+        {
+          "date": "2026-12-01",
+          "is_correct": false,
+          "result": "fail",
+          "q_type": "free-recall",
+          "hints": 0,
+          "level": "low"
+        }
+      ],
+      "interval_index": 1,
       "consecutive_correct": 0,
-      "consecutive_wrong": 0,
-      "last_reviewed": "2026-11-24",
-      "next_review": "2026-11-25",
+      "consecutive_wrong": 1,
+      "last_reviewed": "2026-12-01",
+      "next_review": "2026-12-08",
       "feynman": null
     }
   },
