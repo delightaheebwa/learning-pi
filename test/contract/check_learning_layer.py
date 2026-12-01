@@ -705,12 +705,12 @@ def check_resources(root: Path) -> None:
     else:
         ok("resources: reading brief never teaches and never emits without a source (BRIEF_TEACHES, BRIEF_WITHOUT_SOURCE)")
 
-    read_recall_needles = ("PREMATURE_FEEDBACK", "UNQUOTED_VERDICT", "MODEL_GHOSTWRITING")
+    read_recall_needles = ("PREMATURE_FEEDBACK", "UNQUOTED_VERDICT", "MODEL_GHOSTWRITING", "overall confidence mark")
     missing_read_recall = [n for n in read_recall_needles if n.lower() not in fact_check_text.lower()]
     if missing_read_recall:
         fail(f"resources: fact-check.md missing free-recall feedback rule(s): {missing_read_recall}")
     else:
-        ok("resources: free-recall check is generate-before-feedback (PREMATURE_FEEDBACK, UNQUOTED_VERDICT, MODEL_GHOSTWRITING)")
+        ok("resources: free-recall check is generate-before-feedback (PREMATURE_FEEDBACK, UNQUOTED_VERDICT, MODEL_GHOSTWRITING, overall confidence mark)")
 
     read_diagnose_needles = ("UNQUOTED_DIAGNOSIS", "DIAGNOSIS_REWRITE", "PRIOR_UNGROUNDED", "read_model")
     missing_read_diagnose = [n for n in read_diagnose_needles if n.lower() not in fact_check_text.lower()]

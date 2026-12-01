@@ -54,10 +54,11 @@ Full acceptance criteria, verification commands, dependencies, and file lists pe
 The user removed the free-recall dump from `/review` retrieval sessions. The
 dump remains post-reading only (`SPEC-free-recall.md`); retrieval shots open
 directly with their five level-band questions, and every question still
-requires a `sure` / `hunch` / `no-idea` mark before feedback. The contract
-revision narrows `R-generate-before-feedback` to the post-reading check and
-binds the retrieval-order resource check. No other `benchmark-retrieval`
-behavior changes.
+requires a `sure` / `hunch` / `no-idea` mark before feedback. The post-reading
+dump itself takes one overall `sure` / `hunch` / `no-idea` judgement, not one
+mark per item. The contract revision narrows `R-generate-before-feedback` to
+the post-reading check and binds the retrieval-order resource check. No other
+`benchmark-retrieval` behavior changes.
 
 ## Risks and Mitigations
 

@@ -46,7 +46,7 @@ You receive ONLY data via a `GATE:fact_check` envelope — never freeform tutor 
   "reference_excerpt":"...",
   "read_source":{"attached_text":"the learner's attached text for the reading flow, or null","source_refs":["path or URL per attached chunk"]},
   "read_model":{"learner_model":"the learner's verbatim presented model"},
-  "read_recall":{"dump":"the learner's verbatim dump from the scoped reading","confidence":{"<item>":"sure|hunch|no-idea"}},
+  "read_recall":{"dump":"the learner's verbatim dump from the scoped reading","confidence":"sure|hunch|no-idea"},
   "critique_mode":"explain|interrogate",
   "critique_artifact":"the learner's verbatim model or interrogation, or null",
   "critique_anchor":{"attached_text":"the source excerpt for interrogation mode, or null","source_refs":["path or URL per anchor"]},
@@ -59,6 +59,9 @@ Contract note: the gate binds on the inline `payload` + `rendered_content` field
 models, graph propositions/chains, open mistakes, and any drilled records), not the whole block. It
 is required on an attack turn that quotes the learner's own past, and may be omitted otherwise.
 Drilled records are appended verbatim from `node_mastery.py drill`.
+
+`read_recall.confidence` is one overall `sure|hunch|no-idea` judgement of the
+whole dump, never a per-item map.
 
 Only the fields relevant to `turn_kind` are required (`attack` for `attack`, `triage` for `triage`,
 `step` for `autopsy`, `grade_verdicts` for `grade_feedback`, `foundation` for `idea`). A missing shape
@@ -87,12 +90,13 @@ field where the kind requires one is an `ISSUES` verdict.
     Any of these is an `ISSUES` verdict and withholds the turn.
 1c. **Post-reading free-recall check (`turn_kind:"answer"` in the read flow).** The check returns itemized
     verdicts (`wrong`, `missing`, `right`) over the learner's closed-book dump. The Tutor
-    carries that dump and its confidence marks in `read_recall` so timing and quotes are
-    checkable. Two codes withhold the check:
+    carries that dump and its one overall confidence mark in `read_recall` so timing and
+    quotes are checkable. Two codes withhold the check:
     - `PREMATURE_FEEDBACK`: the draft reveals a verdict, correction, or any other feedback
-      while `read_recall` lacks a completed dump carrying a confidence mark
-      (`sure|hunch|no-idea`) per dumped item. The learner generates and rates first; a
-      hint, a partial confirmation, or "you're close" before that is the same defect.
+      while `read_recall` lacks a completed dump carrying one overall confidence mark
+      (`sure|hunch|no-idea`) for the dump, not a mark per item. The learner
+      generates and rates first; a hint, a partial confirmation, or "you're
+      close" before that is the same defect.
       Feedback emitted with no `read_recall` block at all is also this code.
     - `UNQUOTED_VERDICT`: a `wrong` or `missing` verdict with no quoted source passage,
       anchored in `read_source` exactly as in 1b. An anchor you cannot recover from the

@@ -15,7 +15,7 @@ Read the stance in `APPEND_SYSTEM.md`. Where this skill and the stance disagree,
 2. **Session brief.** State where to stop reading, what the learner will be able to do, the benchmark, and the plain keywords. Then stop; the learner reads.
 3. **Learner reads.** No session turns while they read.
 4. **Free recall.** Closed book, the learner dumps what they remember. No interruption and no correction mid-dump.
-5. **Confidence.** The learner marks each item `sure`, `hunch`, or `no-idea` before any feedback.
+5. **Confidence.** The learner gives one overall `sure`, `hunch`, or `no-idea` judgement of the dump before any feedback.
 6. **Quoted check.** Return the itemized check against the attached text, with a source quote for every wrong or missing item.
 7. **Model presentation.** The learner presents their mental model in any form. Do not restate it and do not redraw it.
 8. **Diagnosis.** Return `right`, `wrong`, `missing`, and `misplaced` relations with quotes. Supply no corrected version.
@@ -62,7 +62,7 @@ No attached text: ask for the text and stop. Never generate questions from gener
 
 Closed book, no interruption. The learner dumps everything they remember from the scoped reading, in any form: prose, list, rough map. Do not comment, correct, or complete anything mid-dump. If they ask "is this right?" mid-dump, decline and ask them to finish first.
 
-After they signal the dump is complete, they mark each dumped item `sure`, `hunch`, or `no-idea` before any feedback is revealed.
+After they signal the dump is complete, they give one overall `sure`, `hunch`, or `no-idea` judgement of the whole dump before any feedback is revealed. Never ask for a mark per dumped item.
 
 Then one `[[TURN:claims]]` turn with `turn_kind:"answer"` returns the itemized check against the attached text:
 
@@ -70,9 +70,9 @@ Then one `[[TURN:claims]]` turn with `turn_kind:"answer"` returns the itemized c
 - **missing**: load-bearing content in the scoped text the dump omitted. Name it and quote it; never explain it into place.
 - **right**: confirmed briefly. No re-teaching, no polished restatement.
 
-Every verdict carries a source quote. `sure`-but-wrong items are the most urgent gaps: record them under a `priority_gaps` heading in the session handoff so retrieval prioritizes them. The same procedure runs verbatim at the start of every retrieval session (+1d/+1w/+1m) over the same scoped material.
+Every verdict carries a source quote. Wrong items in a dump the learner rated `sure` overall are the most urgent gaps: record them under a `priority_gaps` heading in the session handoff so retrieval prioritizes them.
 
-Forbidden: feedback of any kind before dump-complete plus confidence marks; rewriting or "cleaning up" the learner's dump; filling gaps proactively.
+Forbidden: feedback of any kind before dump-complete plus the overall confidence mark; rewriting or "cleaning up" the learner's dump; filling gaps proactively.
 
 ### Model diagnosis
 

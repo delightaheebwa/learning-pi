@@ -254,27 +254,27 @@ source, else the turn is withheld.
 ## Task F1: Free recall (`free-recall`)
 
 **Description:** The free-recall procedure in `learning-read/SKILL.md`:
-closed-book dump (never interrupted, never corrected mid-dump), then
-`sure|hunch|no-idea` confidence marks, then an itemized check (wrong /
+closed-book dump (never interrupted, never corrected mid-dump), then one
+overall `sure|hunch|no-idea` confidence mark, then an itemized check (wrong /
 missing / right) where every verdict quotes the source, feedback only after
-generation. `sure`-but-wrong items are flagged as priority gaps and carried
-into the session handoff. Add the generate-before-feedback and
+generation. Wrong items in a `sure`-rated dump are flagged as priority gaps
+and carried into the session handoff. Add the generate-before-feedback and
 quoted-verdict rules to the relevant verifier prose (fact-check / quiz-audit
 rules as they apply to reading turns).
 
 **Acceptance criteria:**
-- [x] No feedback before dump completion + confidence marks, stated as a rule
-      the verifier enforces
+- [x] No feedback before dump completion + one overall confidence mark,
+      stated as a rule the verifier enforces
 - [x] Every verdict shape includes a source quote requirement
-- [x] The handoff records `sure`-wrong items as priority gaps
+- [x] The handoff records wrong items in a `sure`-rated dump as priority gaps
 - [x] ~~The same procedure is written to run verbatim at retrieval sessions~~
       Superseded 2026-12-01: the dump is post-reading only; retrieval shots
       open directly with their level-band questions
 
 **Verification:**
 - [x] `scripts/learn-check --no-load` green
-- [ ] Manual dry run: dump a remembered section; check arrives only after
-      confidence marks; every verdict carries a quote (Checkpoint 4)
+- [ ] Manual dry run: dump a remembered section; check arrives only after the
+      overall confidence mark; every verdict carries a quote (Checkpoint 4)
 
 **Dependencies:** Task R2 (parallel-safe with B1 and M1)
 **Files likely touched:** `.pi/skills/learning-read/SKILL.md`, `.pi/agents/fact-check.md`,
