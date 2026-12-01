@@ -88,10 +88,10 @@ present they must describe the item, not replace the question text.
     in their own words when the Tutor asks for the restatement. A re-ask or a recitation-shaped item
     is `ISSUES` (it cannot distinguish a repaired model from an echoed one). The concept-label ban,
     trace requirement, and no-MCQ rule are unchanged.
-12. **Read-flow retrieval.** In a read-flow retrieval session the batch follows the free-recall
-    dump and its confidence marks; it is not shown while the learner is still dumping. It must not
-    reveal answers, carry a cueing figure, or grade before the learner has attempted every question
-    and rated confidence. The no-MCQ rule and the no-cueing rules apply unchanged. A **benchmark
+12. **Read-flow retrieval.** A read-flow retrieval shot opens directly with its five level-band
+    questions; no free-recall dump precedes it. The batch must not reveal answers, carry a cueing
+    figure, or grade before the learner has attempted every question and rated confidence. The
+    no-MCQ rule and the no-cueing rules apply unchanged. A **benchmark
     shot** (the five ledger questions of its current level band) and a **benchmark miss re-ask**
     (`benchmark_miss_questions`) are exempt from rule 4's operational-coverage composition and from
     the qualitative-trace requirement: the ledger questions are asked as written. The no-MCQ,

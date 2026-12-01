@@ -675,7 +675,9 @@ coverage check as the deno gate suites.
 
 A reading session is its own flow (`[[FLOW:read]]`), not a teach or review
 session. It scopes the reading, checks free recall, and diagnoses the learner's
-model. The machine-readable invariants and their tagged tests live in
+model. The free-recall dump runs once, after reading. The +1d/+1w/+1m retrieval
+shots run inside `/review` and open directly with their level-band questions.
+The machine-readable invariants and their tagged tests live in
 [`contracts/learning-core.json`](contracts/learning-core.json).
 
 - **R-read-turn-kinds** *(hard)* — a read-flow `claims` turn declares exactly one
@@ -691,10 +693,14 @@ model. The machine-readable invariants and their tagged tests live in
   explains a mechanism, or summarizes content beyond gist-level orientation
   (`BRIEF_TEACHES`), and no brief is emitted without attached text
   (`BRIEF_WITHOUT_SOURCE`).
-- **R-generate-before-feedback** *(hard)* — no check feedback before a completed
-  dump carrying a confidence mark per item (`PREMATURE_FEEDBACK`); every `wrong`
-  or `missing` verdict carries a source quote (`UNQUOTED_VERDICT`); a gap
-  explained into place instead of named and quoted is `MODEL_GHOSTWRITING`.
+- **R-generate-before-feedback** *(hard)* — the post-reading free-recall check
+  reveals no feedback before a completed dump carrying a confidence mark per
+  item (`PREMATURE_FEEDBACK`); every `wrong` or `missing` verdict carries a
+  source quote (`UNQUOTED_VERDICT`); a gap explained into place instead of
+  named and quoted is `MODEL_GHOSTWRITING`. A benchmark retrieval shot runs no
+  dump: it opens directly with its five level-band questions and still reveals
+  no answer, cue, or grading before the learner has attempted every question and
+  rated confidence.
 - **R-diagnose-never-rewrite** *(hard)* — every diagnosis verdict quotes the
   learner's verbatim words and the source (`UNQUOTED_DIAGNOSIS`; an invented
   "you said…" is `PRIOR_UNGROUNDED`), and the draft never rewrites,

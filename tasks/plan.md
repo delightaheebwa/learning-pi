@@ -49,6 +49,16 @@ Add a lightweight reading mode as a new `[[FLOW:read]]` flow alongside teach/rev
 
 Full acceptance criteria, verification commands, dependencies, and file lists per task live in `tasks/todo.md` (the task list target).
 
+## Amendment 2026-12-01
+
+The user removed the free-recall dump from `/review` retrieval sessions. The
+dump remains post-reading only (`SPEC-free-recall.md`); retrieval shots open
+directly with their five level-band questions, and every question still
+requires a `sure` / `hunch` / `no-idea` mark before feedback. The contract
+revision narrows `R-generate-before-feedback` to the post-reading check and
+binds the retrieval-order resource check. No other `benchmark-retrieval`
+behavior changes.
+
 ## Risks and Mitigations
 
 | Risk | Impact | Mitigation |

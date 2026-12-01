@@ -267,7 +267,9 @@ rules as they apply to reading turns).
       the verifier enforces
 - [x] Every verdict shape includes a source quote requirement
 - [x] The handoff records `sure`-wrong items as priority gaps
-- [x] The same procedure is written to run verbatim at retrieval sessions
+- [x] ~~The same procedure is written to run verbatim at retrieval sessions~~
+      Superseded 2026-12-01: the dump is post-reading only; retrieval shots
+      open directly with their level-band questions
 
 **Verification:**
 - [x] `scripts/learn-check --no-load` green
@@ -379,18 +381,20 @@ if the session runs long)
 
 **Description:** The retrieval-session section of
 `learning-read/SKILL.md` (or `learning-review`, wherever the queue session
-reads): open with the free-recall dump + confidence (F1's procedure,
-verbatim), then the 15 benchmark questions as one quiz batch (`qtype
-free-recall`), grade batch, quoted check with `sure`-wrong flags, then a
-per-level score report (hit rate vs 90/80/70 for this shot plus the
-trajectory across shots) written into the session note by `review-clerk` and
-tallied by `review-session-audit`. Close through the existing review-close
-machinery; benchmark items are exempt from the concept/design clone mandate
-(type-gated rule, unchanged).
+reads): open directly with that shot's five benchmark questions as one quiz
+batch (`qtype free-recall`), grade batch, quoted check with `sure`-wrong
+flags, then a per-level score report (hit rate vs 90/80/70 for this shot plus
+the trajectory across shots) written into the session note by `review-clerk`
+and tallied by `review-session-audit`. **Amended 2026-12-01:** the
+free-recall dump is post-reading only and no longer opens retrieval shots;
+confidence is still rated on every question before feedback. Close through
+the existing review-close machinery; benchmark items are exempt from the
+concept/design clone mandate (type-gated rule, unchanged).
 
 **Acceptance criteria:**
-- [x] Session order is dump → questions → graded check → score report, with
-      feedback withheld until generation completes
+- [x] Session order is questions → graded check → score report, with
+      feedback withheld until every question is attempted and confidence is
+      rated
 - [x] The score report derives from attempt records and matches them
 - [x] Close passes the review-session audit with the fifth schedule + tally
 

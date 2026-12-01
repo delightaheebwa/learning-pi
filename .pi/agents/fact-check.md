@@ -85,7 +85,7 @@ field where the kind requires one is an `ISSUES` verdict.
       general knowledge of a title.
 
     Any of these is an `ISSUES` verdict and withholds the turn.
-1c. **Free-recall check (`turn_kind:"answer"` in the read flow).** The check returns itemized
+1c. **Post-reading free-recall check (`turn_kind:"answer"` in the read flow).** The check returns itemized
     verdicts (`wrong`, `missing`, `right`) over the learner's closed-book dump. The Tutor
     carries that dump and its confidence marks in `read_recall` so timing and quotes are
     checkable. Two codes withhold the check:

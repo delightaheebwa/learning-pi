@@ -1,24 +1,29 @@
 # Spec: `benchmark-retrieval` — the 1-day / 1-week / 1-month shots
 
-Module of: `docs/specs/CAPABILITY-MAP-reading-mode.md` (approved 2026-11-24)
+Module of: `docs/specs/CAPABILITY-MAP-reading-mode.md` (approved 2026-11-24;
+amended 2026-12-01 — see below)
 
 ## Objective
 
 The benchmark questions generated in `benchmark-session` come back as spaced
 retrieval at **+1 day, +1 week, +1 month** — fixed three shots, never reset
 (user decision 2026-11-24). Each shot asks **five questions**, one level band:
-the low five at +1 day, the mid five at +1 week, the high five at +1 month. Each
-retrieval session opens with a free-recall dump (`free-recall` module), then
-asks that shot's five questions from memory, scores them against the **90% low /
-80% mid / 70% high** targets, and records the trajectory. Sung's spacing rule of
-thumb is exactly this ladder, and his caveat governs the design: "the interval
-matters far less than what you do in the session" (#88, #101).
+the low five at +1 day, the mid five at +1 week, the high five at +1 month. A
+retrieval session opens directly with that shot's five questions from memory
+(no free-recall dump), scores them against the **90% low / 80% mid / 70% high**
+targets, and records the trajectory. Sung's spacing rule of thumb is exactly
+this ladder, and his caveat governs the design: "the interval matters far less
+than what you do in the session" (#88, #101).
 
-User story: "The day after my reading session, review nudges me. I dump what I
-remember, answer my five low benchmark questions cold, rate my confidence, then
-get the graded check with quotes and my ranking against the low target. At one
-week the five mid questions; at one month the five high. If I miss one, it
-comes back next session — the clock doesn't restart."
+User story: "The day after my reading session, review nudges me. I answer my
+five low benchmark questions cold, rate my confidence, then get the graded
+check with quotes and my ranking against the low target. At one week the five
+mid questions; at one month the five high. If I miss one, it comes back next
+session — the clock doesn't restart."
+
+Amendment 2026-12-01: the free-recall dump is post-reading only. Retrieval
+shots do not open with it; confidence is still rated on every question before
+feedback.
 
 ## Behavior
 
@@ -39,19 +44,17 @@ comes back next session — the clock doesn't restart."
    —`memory [0,1,3,7,14,30,60]` etc. — remain untouched for concept/memory
    items; benchmark items are a separate track.)
 3. **Session shape.** Each due retrieval session:
-   a. free-recall dump over the scoped material, confidence marks, quoted
-      check (`free-recall` module, verbatim);
-   b. that shot's five benchmark questions answered from memory, one
+   a. that shot's five benchmark questions answered from memory, one
       generate-before-feedback batch — no answers shown until the learner has
       attempted every question and rated confidence;
-   c. graded check: per-question pass/fail with source quotes; `sure`-wrong
+   b. graded check: per-question pass/fail with source quotes; `sure`-wrong
       flagged as priority gaps;
-   d. running score report: hit rate for this shot's level vs its target after
+   c. running score report: hit rate for this shot's level vs its target after
       this shot, plus trajectory across shots so far.
 
    A **miss re-ask** on a later non-benchmark day is shorter: the queued
    `benchmark_miss_questions` from the matched ledger shot, answered and graded
-   in one batch. No free-recall dump, no score report, and no ladder advance.
+   in one batch. No score report and no ladder advance.
 4. **Recording.** Per-question, per-shot results and per-level hit rates are
    written through the existing review-close machinery (`review-clerk` →
    `ops.py apply` → `Attempts.json`/concept tables or a benchmark ledger —
@@ -60,7 +63,8 @@ comes back next session — the clock doesn't restart."
 
 Hard rules:
 
-- Free-recall format only; recognition/MCQ is contract-banned already.
+- Free-response questions (the `free-recall` qtype) only; recognition/MCQ is
+  contract-banned already.
 - The 1d/1w/1m dates are fixed; nothing the learner does moves them.
 - Each shot is exactly five questions from its level band; the batch is never
   expanded with the remaining ten.
@@ -115,8 +119,9 @@ Hard rules:
    bands at +1d (low), +1w (mid), +1m (high), each as the session's only batch.
 2. Misses re-appear as a short re-ask on the next non-benchmark session; the
    ladder dates never move and the re-ask records no shot or attempt.
-3. Each session runs dump → that shot's five questions → graded check → score
-   report, with feedback withheld until generation completes.
+3. Each session runs that shot's five questions → graded check → score
+   report, with feedback withheld until every question is attempted and
+   confidence is rated.
 4. Per-level hit rates vs 90/80/70 are recorded across all three shots and
    visible in the trajectory report.
 5. `ops_test.py` and `learn-check --no-load` pass with the new track.

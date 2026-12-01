@@ -123,7 +123,7 @@ assert_json "done is still shown" "$j" show true
 
 # Only paused or future rows: nothing to show.
 TABLE_NONE="$TMP/Attempts-none.json"
-printf '{"concepts":{"Paused":{"next_review":"paused"},"Later":{"next_review":"2026-12-01"}}}' >"$TABLE_NONE"
+printf '{"concepts":{"Paused":{"next_review":"paused"},"Later":{"next_review":"2999-12-01"}}}' >"$TABLE_NONE"
 REVIEWS_TABLE="$TABLE_NONE" "$BIN" >"$TMP/none.json"
 j="$(cat "$TMP/none.json")"
 assert_json "nothing due is state none" "$j" state none

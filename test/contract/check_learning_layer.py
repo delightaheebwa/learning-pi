@@ -952,7 +952,7 @@ def check_resources(root: Path) -> None:
     else:
         ok("resources: a due benchmark session is the session's only batch")
 
-    quiz_read_needles = ("Read-flow retrieval", "not shown while the learner is still dumping", "rated confidence")
+    quiz_read_needles = ("Read-flow retrieval", "no free-recall dump precedes it", "rated confidence")
     missing_quiz_read = [n for n in quiz_read_needles if n.lower() not in quiz_text.lower()]
     if missing_quiz_read:
         fail(f"resources: quiz-audit.md missing read-flow retrieval rule(s): {missing_quiz_read}")

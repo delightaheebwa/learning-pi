@@ -148,7 +148,7 @@ The digest's `queue` is the queue. Use it verbatim. Do not rebuild, re-sort, re-
 
 Before asking an entry, check its prerequisites under P1.3. Run `python3 scripts/ops.py prereqs "<concept>"`. If `blocks` is true, re-derive the fuzzy prerequisite first and defer the downstream item.
 
-When a queue entry's type is `benchmark`, follow the `learning-read` skill's Retrieval sessions procedure instead of the standard item. A due benchmark shot is always surfaced: it is the session's only batch, asking the five questions of its current level band, and due mistakes and reviews wait for the next non-benchmark session. Ask at most one benchmark session per review. A benchmark entry with `due_kind:"mistake"` is a missed question returning on a non-benchmark day: ask only its `benchmark_miss_questions`, and the ladder dates do not advance.
+When a queue entry's type is `benchmark`, follow the `learning-read` skill's Retrieval sessions procedure instead of the standard item. A due benchmark shot is always surfaced: it opens directly with the five questions of its current level band (no free-recall dump), it is the session's only batch, and due mistakes and reviews wait for the next non-benchmark session. Ask at most one benchmark session per review. A benchmark entry with `due_kind:"mistake"` is a missed question returning on a non-benchmark day: ask only its `benchmark_miss_questions`, and the ladder dates do not advance.
 
 ### Step 4: Compose unlabeled trace items
 

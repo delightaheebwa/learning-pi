@@ -1,16 +1,20 @@
 # Spec: `free-recall` — closed-book dump, checked against the source
 
-Module of: `docs/specs/CAPABILITY-MAP-reading-mode.md` (approved 2026-11-24)
+Module of: `docs/specs/CAPABILITY-MAP-reading-mode.md` (approved 2026-11-24;
+amended 2026-12-01 — see below)
 
 ## Objective
 
 Free recall is the retrieval *activity*, separate from the benchmark questions
-(which are the *measurement*). After reading — and again at the start of every
-retrieval session — the learner dumps everything they remember, closed book.
-Pi checks the dump against the source text and returns feedback only after the
-learner has fully generated and rated their confidence. Generate before
-feedback; confidence before checking; a high-confidence wrong item is the most
-urgent gap (Sung #49, #42).
+(which are the *measurement*). After reading, the learner dumps everything they
+remember, closed book. Pi checks the dump against the source text and returns
+feedback only after the learner has fully generated and rated their confidence.
+Generate before feedback; confidence before checking; a high-confidence wrong
+item is the most urgent gap (Sung #49, #42).
+
+Amendment 2026-12-01: the dump is post-reading only. Retrieval sessions
+(+1d/+1w/+1m) open directly with their level-band questions and no longer run
+this procedure.
 
 User story: "I finish the section, come back, and dump what I remember. Pi
 doesn't interrupt or correct mid-dump. When I'm done it asks me which items
@@ -42,8 +46,8 @@ Hard rules:
   marked.
 - Pi never rewrites the dump or fills gaps proactively — it names what is
   missing; the learner goes back to the source.
-- The same procedure runs at the start of every retrieval session
-  (+1d/+1w/+1m) over the same scoped material.
+- The procedure runs once per reading, immediately after the learner finishes
+  the scoped text. It does not run inside retrieval sessions.
 
 ## Commands
 
@@ -79,8 +83,8 @@ Hard rules:
 1. A completed dump + confidence marks yields an itemized, quoted check.
 2. Mid-dump interruptions and premature feedback are withheld by the gate.
 3. `sure`-wrong items appear in the session handoff as priority gaps.
-4. The procedure is reusable verbatim at retrieval sessions
-   (`benchmark-retrieval` depends on this module).
+4. The procedure runs at reading-session close, before the model diagnosis;
+   `benchmark-retrieval` does not depend on this module.
 
 ## Open Questions
 

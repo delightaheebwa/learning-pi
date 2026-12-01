@@ -1,7 +1,7 @@
 {
   "_comment": "Machine-readable learning-behavior contract. Each invariant has an ID, a severity, and the test-name substrings that must have at least one passing test. learn-check fails if an active invariant has no passing test, or if a listed test name matches nothing. Changing behavior means editing this file AND its tests AND the implementation together (the 'revise door' — see CONTRACT.md).",
-  "version": 16,
-  "updated": "2026-11-30",
+  "version": 17,
+  "updated": "2026-12-01",
   "invariants": [
     {
       "id": "G-grade-requires-agreeing-audit",
@@ -1026,9 +1026,10 @@
     {
       "id": "R-generate-before-feedback",
       "severity": "hard",
-      "statement": "No check feedback is revealed before a completed dump carrying a confidence mark (`sure`/`hunch`/`no-idea`) per dumped item (`PREMATURE_FEEDBACK`), every `wrong` or `missing` verdict carries a source quote anchored in `read_source` (`UNQUOTED_VERDICT`), and explaining a gap into place instead of naming and quoting it is `MODEL_GHOSTWRITING`. The learner generates and rates first; a hint, a partial confirmation, or \"you're close\" before that is the same defect.",
+      "statement": "The post-reading free-recall check reveals no feedback before a completed dump carrying a confidence mark (`sure`/`hunch`/`no-idea`) per dumped item (`PREMATURE_FEEDBACK`), every `wrong` or `missing` verdict carries a source quote anchored in `read_source` (`UNQUOTED_VERDICT`), and explaining a gap into place instead of naming and quoting it is `MODEL_GHOSTWRITING`. The learner generates and rates first; a hint, a partial confirmation, or \"you're close\" before that is the same defect. A benchmark retrieval shot runs no dump: it opens directly with its five level-band questions and still reveals no answer, cue, or grading before the learner has attempted every question and rated confidence.",
       "tests": [
-        "resources: free-recall check is generate-before-feedback"
+        "resources: free-recall check is generate-before-feedback",
+        "resources: quiz-audit enforces the read-flow retrieval order (rule 12)"
       ]
     },
     {
