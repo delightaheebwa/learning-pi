@@ -3995,6 +3995,46 @@
       "last_reviewed": "2026-12-01",
       "next_review": "2026-12-08",
       "feynman": null
+    },
+    "Psychology of Money (Chapter 1)": {
+      "type": "benchmark",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-11-28",
+      "next_review": "2026-11-29",
+      "feynman": null
+    },
+    "Money Decisions Are Justified in the Moment": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-02",
+      "next_review": "2026-12-05",
+      "feynman": null
+    },
+    "Modern Money Management Is New": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-02",
+      "next_review": "2026-12-05",
+      "feynman": null
+    },
+    "No One's Crazy (understand, don't judge)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-02",
+      "next_review": "2026-12-05",
+      "feynman": null
     }
   },
   "meta": {

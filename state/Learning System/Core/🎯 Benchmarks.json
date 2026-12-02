@@ -122,6 +122,90 @@
           ]
         }
       ]
+    },
+    "Psychology of Money (Chapter 1)": {
+      "date": "2026-11-28",
+      "track": "aiefs",
+      "source": "Morgan Housel, *The Psychology of Money* — Chapter 1: No One's Crazy (learner-supplied PDF, extracted 2026-11-28; raw text at Knowledge Wiki/raw/sources/2026-11-28 - psychology-of-money - housel-chapter-1.md). Questions generated from the scoped text at session close; brief questions were shown in-session on 2026-11-28 and re-cut here from the same scope.",
+      "scope": "Chapter 1, No One's Crazy: from the chapter opening ('LET ME TELL YOU A problem.') to the closing handoff line ('Now let me tell you a story about how Bill Gates got rich.'). Targets 90 / 80 / 70 from memory; free recall only.",
+      "questions": [
+        {
+          "idx": 1,
+          "level": "low",
+          "text": "What does the chapter's title claim amount to — what does Housel say about people who do 'crazy' things with money?"
+        },
+        {
+          "idx": 2,
+          "level": "low",
+          "text": "According to the chapter, what builds each person's unique model of how the world works, and what is plugged into it when a money decision gets justified?"
+        },
+        {
+          "idx": 3,
+          "level": "low",
+          "text": "What did the Malmendier and Nagel study of 50 years of the Survey of Consumer Finances find that people's lifetime investment decisions are anchored to — and what does the chapter say that factor is NOT?"
+        },
+        {
+          "idx": 4,
+          "level": "low",
+          "text": "List the ways people can still be wrong even though their decision 'makes sense to them in that moment'."
+        },
+        {
+          "idx": 5,
+          "level": "low",
+          "text": "What years does the chapter give for the birth of the 401(k) and the Roth IRA, and what overall point do those dates support?"
+        },
+        {
+          "idx": 6,
+          "level": "mid",
+          "text": "A colleague who lived through hyperinflation keeps nearly all savings in cash; you grew up with stable prices and call it crazy. Use the chapter to explain both positions without calling either one crazy."
+        },
+        {
+          "idx": 7,
+          "level": "mid",
+          "text": "Lowest-income households spend $412 a year on lottery tickets, yet 40% of Americans cannot come up with $400 in an emergency. Reconstruct the buyer's reasoning as the chapter imagines it, and state whether Housel endorses the purchase."
+        },
+        {
+          "idx": 8,
+          "level": "mid",
+          "text": "Two investors, born 1950 and born 1970, saw completely different stock markets in their teens and 20s. Predict how each approaches the same index fund today, using the chapter."
+        },
+        {
+          "idx": 9,
+          "level": "mid",
+          "text": "Bill Gross says he would not be where he is had he been born a decade earlier or later. What does that claim assign to luck rather than skill — his returns, or his view of bonds, or both, and how do you know from the text?"
+        },
+        {
+          "idx": 10,
+          "level": "mid",
+          "text": "A new savings product is three years old and people keep misusing it. Predict the mistake pattern using the chapter's newness argument, naming the mechanism."
+        },
+        {
+          "idx": 11,
+          "level": "high",
+          "text": "'No amount of studying or open-mindedness can genuinely recreate the power of fear and uncertainty.' Does this undermine the value of studying financial history? Take a position and defend it from the chapter."
+        },
+        {
+          "idx": 12,
+          "level": "high",
+          "text": "The Foxconn comment section exchange: Housel writes 'I don't know what to make of this. Part of me wants to argue, fiercely. Part of me wants to understand.' Judge which of the chapter's own principles explains his ambivalence."
+        },
+        {
+          "idx": 13,
+          "level": "high",
+          "text": "Is 'no one is crazy' a descriptive claim or a moral one? What follows practically for how you argue with someone about their money choices?"
+        },
+        {
+          "idx": 14,
+          "level": "high",
+          "text": "The chapter gives two mechanisms for money misbehavior — experience-shaped mental models, and the newness of the topic. Judge which explains more of today's retirement-savings misbehavior, and say why."
+        },
+        {
+          "idx": 15,
+          "level": "high",
+          "text": "The chapter holds that a decision can be wrong (misinformed, rotten marketing, misjudged consequences) AND still 'makes sense to them in that moment'. What does that double claim require of a mental model of money decisions — and what does it imply about disagreeing well?"
+        }
+      ],
+      "shots": []
     }
   }
 }

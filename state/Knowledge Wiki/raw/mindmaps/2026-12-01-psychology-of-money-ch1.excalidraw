@@ -1,0 +1,38 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "hand-photo transcription",
+  "provenance": {
+    "photo": "raw/assets/mindmap-psychology-of-money-ch1-2026-12-01.jpg",
+    "photo_original": "/home/delightaheebwa/Downloads/9f5c5544-6f44-4fe5-99d2-114d4725d471.jpeg (24,759 bytes)",
+    "drawn": "2026-12-01",
+    "transcribed": "2026-12-02",
+    "learner_confirmed": "yes — the transcription was read back verbatim across two diagnosis rounds (2026-12-01) and the learner confirmed it, then confirmed the '+' input naming on 2026-12-02 ('yep i meant it like that').",
+    "faithfulness": "Faithful copy of the photo as drawn. Labels transcribed as written, best legible reading. No reorganizing, reconnecting, or completing."
+  },
+  "elements": [
+    { "id": "t1", "type": "text", "x": 150, "y": 30, "width": 110, "height": 25, "text": "Experiences" },
+    { "id": "a1", "type": "arrow", "x": 205, "y": 57, "points": [[0, 0], [0, 105]], "startBinding": { "elementId": "t1" }, "endBinding": { "elementId": "t2" } },
+    { "id": "a1-label", "type": "text", "x": 215, "y": 85, "width": 50, "height": 20, "containerId": "a1", "text": "build" },
+    { "id": "t2", "type": "text", "x": 160, "y": 165, "width": 110, "height": 25, "text": "mental model" },
+    { "id": "a2", "type": "arrow", "x": 205, "y": 192, "points": [[0, 0], [0, 95]], "startBinding": { "elementId": "t2" }, "endBinding": {} },
+    { "id": "a2-label", "type": "text", "x": 225, "y": 205, "width": 90, "height": 45, "containerId": "a2", "text": "+ comes into" },
+    { "id": "a3", "type": "arrow", "x": 285, "y": 222, "points": [[0, 0], [390, 0]], "startBinding": { "elementId": "t2" }, "endBinding": { "elementId": "t4" } },
+    { "id": "a3-label", "type": "text", "x": 420, "y": 185, "width": 160, "height": 30, "containerId": "a3", "text": "though may be incorrect" },
+    { "id": "t4", "type": "text", "x": 680, "y": 210, "width": 120, "height": 50, "text": "Behavior with money" },
+    { "id": "t5", "type": "text", "x": 395, "y": 25, "width": 240, "height": 25, "text": "Newness of good money habits" },
+    { "id": "t6", "type": "text", "x": 655, "y": 75, "width": 300, "height": 60, "text": "mistakes due to lack of experience to learn from" },
+    { "id": "a4", "type": "arrow", "x": 500, "y": 55, "points": [[0, 0], [235, 150]], "startBinding": { "elementId": "t5" }, "endBinding": { "elementId": "t4" } },
+    { "id": "t7", "type": "text", "x": 590, "y": 425, "width": 70, "height": 25, "text": "Others" },
+    { "id": "a5", "type": "arrow", "x": 640, "y": 422, "points": [[0, 0], [85, -160]], "startBinding": { "elementId": "t7" }, "endBinding": { "elementId": "t4" } },
+    { "id": "a5-label", "type": "text", "x": 730, "y": 340, "width": 170, "height": 25, "containerId": "a5", "text": "don't understand" },
+    { "id": "t8", "type": "text", "x": 1030, "y": 30, "width": 40, "height": 45, "text": "to be" }
+  ],
+  "notes": [
+    "Learner-confirmed naming on close (2026-12-02): the '+' input on arrow a2 is 'the information they have at the moment' (the chapter's phrase, confirmed by the learner as what they meant). Said in conversation at the learner's confirmation; not written on the photo.",
+    "t6 ('mistakes due to lack of experience to learn from') is an annotation beside arrow a4, not a connected node.",
+    "a3's handwritten label has partly illegible scribble above the readable words; the readable portion is 'though may be incorrect'.",
+    "t8 ('to be', blue pen) is a margin fragment cut off at the page edge; it connects to nothing and is kept for faithfulness only.",
+    "Handwriting is rough; node labels are the best legible reading of the photo."
+  ]
+}
