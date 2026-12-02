@@ -159,6 +159,11 @@ ACTIVE_PATH = "Learning System/Core/📚 Active Concepts.md"
 # and level-tagged questions live here, and each shot's per-question results are
 # appended to `shots`. The queue entry's concept name is the ledger key.
 BENCHMARK_LEDGER_PATH = "Learning System/Core/🎯 Benchmarks.json"
+# A reading session writes this marker before it starts the close/ingest and
+# removes it once the benchmark row is seeded. While it is present, the review
+# queue must not fall back to due mistakes/reviews: the just-read session's
+# benchmark belongs to that review and has not been seeded yet.
+READ_CLOSE_TTL = timedelta(hours=6)
 ACTIVE_HEADER = ("| Concept | Track | Type | Status | Source | Last Reviewed | "
                  "Next Review | Last Q Type | Open Question |")
 ACTIVE_SEP = "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
@@ -1043,6 +1048,51 @@ def _queue_entry(row: dict, attempts: dict, due_kind: str, mistake=None) -> dict
     return entry
 
 
+def _read_close_blocker() -> dict | None:
+    """Freshest in-flight read close whose benchmark row is not seeded yet.
+
+    The reading flow writes ``Learning System/.tmp/read-close-<slug>.json``
+    before it starts closing and removes it once the benchmark row is seeded.
+    While it is present, a review must not fall back to the normal queue: the
+    benchmark that belongs to the just-closed reading session is still being
+    seeded, so its +1d shot cannot be surfaced yet. A marker whose benchmark
+    row already exists is ignored (the close finished; the marker was left
+    behind), and a marker older than ``READ_CLOSE_TTL`` is treated as stale.
+    """
+    tmp = Path(ROOT) / "Learning System" / ".tmp"
+    if not tmp.is_dir():
+        return None
+    data, _ = _load_attempts()
+    concepts = data.get("concepts", {})
+    now = datetime.now()
+    for path in sorted(tmp.glob("read-close-*.json"),
+                       key=lambda p: p.stat().st_mtime, reverse=True):
+        try:
+            rec = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        session = str(rec.get("session") or "").strip()
+        if not session:
+            continue
+        seeded = concepts.get(session)
+        if seeded and (seeded.get("type") or "").strip().lower() == "benchmark":
+            continue
+        try:
+            started = datetime.fromisoformat(str(rec.get("started_at")))
+            age = now - started
+        except (TypeError, ValueError, OverflowError):
+            age = timedelta(0)
+        if age > READ_CLOSE_TTL:
+            continue
+        try:
+            marker = str(path.relative_to(ROOT))
+        except ValueError:
+            marker = str(path)
+        return {"session": session, "marker": marker,
+                "started_at": rec.get("started_at")}
+    return None
+
+
 def _build_queue(track: str, day: date, slots: int = 5) -> dict:
     """Compute the deterministic review queue and return the payload dict."""
     data, _ = _load_attempts()
@@ -1096,6 +1146,26 @@ def _build_queue(track: str, day: date, slots: int = 5) -> dict:
             elif name not in seen:
                 candidates.append((name, row, e))
 
+    # A read session that is still closing has not seeded its benchmark yet.
+    # Do not fall back to the normal queue while it is in flight: the review
+    # that follows a /read belongs to that benchmark, and asking due reviews
+    # instead is exactly the wrong-session bug. The review flow stops on
+    # `blocked` and tells the learner to finish the close.
+    blocker = _read_close_blocker()
+    if blocker:
+        notes.append(
+            f"read close in progress — '{blocker['session']}' benchmark is not "
+            "seeded yet; finish the close before starting a review (normal "
+            "reviews are withheld meanwhile)"
+        )
+        notes = list(dict.fromkeys(notes))[:12]
+        return {
+            "track": track, "date": day.isoformat(),
+            "due_mistakes": 0, "due_reviews": 0,
+            "benchmark_extra": 0, "slots": slots,
+            "queue": [], "warnings": notes, "blocked": blocker,
+        }
+
     rng = random.Random(f"{track}:{day.isoformat()}")
     rng.shuffle(candidates)
     ordered = _order_adjacency(
@@ -1148,6 +1218,7 @@ def _build_queue(track: str, day: date, slots: int = 5) -> dict:
         "due_reviews": due_reviews_count,
         "benchmark_extra": benchmark_extra,
         "slots": slots, "queue": queue, "warnings": notes,
+        "blocked": None,
     }
 
 
@@ -1165,6 +1236,7 @@ def do_queue(track: str, day: date, slots: int = 5, as_json: bool = False,
             "due_mistakes": payload["due_mistakes"], "due_reviews": payload["due_reviews"],
             "benchmark_extra": payload.get("benchmark_extra", 0),
             "warnings": payload["warnings"],
+            "blocked": payload.get("blocked"),
         }
         p.write_text(json.dumps(digest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"WROTE {digest_path} ({len(payload['queue'])} queue entr"
@@ -1182,6 +1254,16 @@ def do_queue(track: str, day: date, slots: int = 5, as_json: bool = False,
 
 def _print_queue_table(payload: dict) -> None:
     q = payload["queue"]
+    blocked = payload.get("blocked")
+    if blocked:
+        print(f"REVIEW BLOCKED — {payload['track']} — {payload['date']}    "
+              f"(read close in progress: '{blocked.get('session', '?')}')")
+        print("The reading session's benchmark is still being seeded. Finish the "
+              "close, then run the review again.")
+        for n in payload.get("warnings", []):
+            if "read close in progress" not in n:
+                print(f" - {n}")
+        return
     extra = payload.get("benchmark_extra", 0)
     if extra:
         shape = (f"benchmark day — {extra} benchmark session(s), "

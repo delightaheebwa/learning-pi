@@ -33,7 +33,11 @@ feedback.
    first shot's five low questions are due at +1d, the mid five at +1w, the
    high five at +1m. A due benchmark session enters the existing review queue
    machinery (`ops.py queue`) as the session's **only** batch: due mistakes and
-   concept reviews wait for the next non-benchmark session.
+   concept reviews wait for the next non-benchmark session. The close writes
+   `.tmp/read-close-<slug>.json` before the ingest starts and removes it once
+   the benchmark row exists; while it is present, `ops.py queue` returns
+   `blocked` and withholds the normal queue, so a review started during the
+   close cannot fall back to due reviews.
 2. **Fixed schedule.** Each of the 15 questions is asked at its one shot
    regardless of outcomes. A miss marks the question to re-appear as a short
    re-ask on the learner's next **non-benchmark** session, never as a sixth
@@ -96,7 +100,8 @@ Hard rules:
 
 - `ops_test.py`: benchmark items queue at +1/+7/+30; a miss re-queues for
   the next session without touching the ladder; third shot graduates the
-  item; concept/memory scheduling unaffected.
+  item; concept/memory scheduling unaffected. An in-flight read-close marker
+  blocks the normal queue; a stale marker or a seeded benchmark row does not.
 - Gate test: answers or feedback revealed before the learner attempts all
   questions + confidence are withheld.
 - Gate test: a score report that doesn't match the recorded attempts is

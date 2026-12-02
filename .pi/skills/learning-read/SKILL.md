@@ -19,7 +19,7 @@ Read the stance in `APPEND_SYSTEM.md`. Where this skill and the stance disagree,
 6. **Quoted check.** Return the itemized check against the attached text, with a source quote for every wrong or missing item.
 7. **Model presentation.** The learner presents their mental model in any form. Do not restate it and do not redraw it.
 8. **Diagnosis.** Return `right`, `wrong`, `missing`, and `misplaced` relations with quotes. Supply no corrected version.
-9. **Close.** Record what was read, the benchmark, and the trajectory. Retrieval shots run at +1 day, +1 week, and +1 month; each shot asks five questions (its low, mid, or high band).
+9. **Close.** First write the close marker below, then record what was read, the benchmark, and the trajectory. Retrieval shots run at +1 day, +1 week, and +1 month; each shot asks five questions (its low, mid, or high band).
 
 ## Turn kinds
 
@@ -104,7 +104,7 @@ A benchmark session runs inside the review flow, not the reading flow. When a qu
 
 The +1d / +1w / +1m dates are fixed. A miss re-appears on the next non-benchmark day without resetting the clock, and the third shot graduates the session. Benchmark items are exempt from the concept/design clone mandate; that exemption is type-gated and otherwise unchanged.
 
-At reading-session close (pipeline step 9), dispatch the `clerk` with the session name, the session date, and the 15-question JSON. The clerk seeds the retrieval track with `ops.py benchmark "<session name>" --date <session date> --questions-file <path>`, writes the session note, and commits state.
+At reading-session close (pipeline step 9), before any other close work — before reading state or the ingest skill — write the close marker `Learning System/.tmp/read-close-<slug>.json` with `{"session": "<benchmark ledger key>", "session_date": "<session date>", "started_at": "<ISO-8601 timestamp>"}`. Then dispatch the `clerk` with the session name, the session date, and the 15-question JSON. The clerk seeds the retrieval track with `ops.py benchmark "<session name>" --date <session date> --questions-file <path>`, writes the session note, and commits state. Delete the marker once the benchmark row is visible in `Attempts.json` (or after the clerk confirms the seed). While the marker exists and the row does not, `ops.py queue` returns `blocked` and withholds the normal review queue, so a review started during the close cannot fall back to due mistakes or reviews. A marker left behind by an aborted close is ignored after six hours.
 
 ## Every turn
 

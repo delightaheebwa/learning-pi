@@ -142,6 +142,8 @@ Tracks `aiefs` and `aie` are the active track. If the user names an archived tra
 
 Read the scout digest. If it is missing, fall back to one `python3 scripts/ops.py state <track> --review` call. Do not read the state files separately.
 
+If the digest carries a non-null `blocked`, stop and report it. A reading session's close is still seeding its benchmark, so the queue is deliberately empty; do not fall back to due reviews or ask the normal batch. Tell the learner to finish the close, then run the review again.
+
 ### Step 3: Use the queue verbatim
 
 The digest's `queue` is the queue. Use it verbatim. Do not rebuild, re-sort, re-filter, or re-derive it. Fewer than 5 entries is normal.

@@ -1036,6 +1036,45 @@ class TestBenchmarkQueue(unittest.TestCase):
         self.assertEqual(len(after_bench["queue"]), 5)
         self.assertTrue(all(e["type"] != "benchmark" for e in after_bench["queue"]))
 
+    def _write_close_marker(self, root, session, started_at=None):
+        tmp = Path(root) / "Learning System" / ".tmp"
+        tmp.mkdir(parents=True, exist_ok=True)
+        (tmp / "read-close-test.json").write_text(json.dumps({
+            "session": session,
+            "session_date": "2026-11-28",
+            "started_at": started_at or ops.datetime.now().isoformat(),
+        }), encoding="utf-8")
+
+    def test_in_flight_read_close_blocks_the_normal_queue(self):
+        root = self._seed()
+        self._add_due_concepts(root, 5)
+        self._write_close_marker(root, "Psychology of Money (Chapter 2)")
+        payload = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
+        self.assertEqual(payload["queue"], [])
+        self.assertIsNotNone(payload["blocked"])
+        self.assertEqual(payload["blocked"]["session"],
+                         "Psychology of Money (Chapter 2)")
+        self.assertTrue(any("read close in progress" in w
+                            for w in payload["warnings"]))
+
+    def test_read_close_marker_is_ignored_once_its_benchmark_is_seeded(self):
+        root = self._seed()
+        self._write_close_marker(root, self.SESSION)
+        payload = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
+        self.assertIsNone(payload["blocked"])
+        self.assertEqual(len(payload["queue"]), 1)
+        self.assertEqual(payload["queue"][0]["concept"], self.SESSION)
+
+    def test_stale_read_close_marker_is_ignored(self):
+        root = self._seed()
+        self._add_due_concepts(root, 5)
+        self._write_close_marker(
+            root, "Psychology of Money (Chapter 2)",
+            started_at="2020-01-01T00:00:00")
+        payload = ops._build_queue("aiefs", ops._parse_date("2026-11-25"), 5)
+        self.assertIsNone(payload["blocked"])
+        self.assertEqual(len(payload["queue"]), 1)  # the due benchmark
+
     def _add_shot_and_miss(self, root, shot_date="2026-11-25", failed=(3,)):
         ledger_path = root / ops.BENCHMARK_LEDGER_PATH
         ledger = json.loads(ledger_path.read_text(encoding="utf-8"))

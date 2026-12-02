@@ -58,6 +58,11 @@ remotes, or commands. The old text stays in git history.
   the five questions of its current shot, and due mistakes and reviews wait for
   the next non-benchmark session. At most one benchmark session is asked per
   review; a benchmark miss is re-asked on a non-benchmark day.
+- A reading-session close writes `.tmp/read-close-<slug>.json` before its
+  ingest and deletes it once the benchmark row is seeded. While that marker
+  exists and the row does not, `ops.py queue` returns `blocked` with an empty
+  queue; the review flow stops instead of falling back to due reviews. A stale
+  marker is ignored after six hours.
 - New concepts start `developing`, with `last_reviewed` today and `next_review`
   at +3d.
 

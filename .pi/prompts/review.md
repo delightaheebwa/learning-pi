@@ -9,6 +9,8 @@ Run a spaced-repetition review. Load the `learning-system` skill and follow its 
 
 Dispatch `review-scout` first to gather context and build the due queue. The digest's `queue` is authoritative. Use it verbatim. Do not rebuild or re-sort it. Derive the active track and position from `Learning System/MISSION.md` and `Learning System/CURRICULUM.md`. If they disagree, stop and report.
 
+If the digest carries a non-null `blocked`, stop before composing anything and report it: a reading session's close is still seeding its benchmark. Do not fall back to the normal queue and do not ask due reviews. Tell the learner to finish the close, then run `/review` again.
+
 ## Compose the batch
 
 When the digest's queue carries a `benchmark` entry, ask only that session's current shot: the five ledger questions whose level matches the entry's `benchmark_level` (`low` at +1d, `mid` at +1w, `high` at +1m). Skip the normal five-slot batch, composite scenarios, decoys, perturbations, and clones; due mistakes and reviews wait for the next non-benchmark session. At most one benchmark session per review. A shot opens directly with its five level-band questions; no free-recall dump precedes it. A `due_kind:"mistake"` benchmark entry is a missed question returning on a non-benchmark day: ask only its `benchmark_miss_questions`; no shot and no ladder advance.
