@@ -1,4 +1,4 @@
-# Learner History — compact tutor context (generated 2026-12-02)
+# Learner History — compact tutor context (generated 2026-12-05)
 
 > **For models: read THIS file for learner background, not `Archive/`.**
 > One row per concept ever studied: strict `solid` / `neutral` / `fuzzy` tag +
@@ -14,18 +14,18 @@ Tag rules (strict): `solid` = 2+ consecutive passes, interval_index ≥ 2,
 Tutor use: build directly on `solid`; probe-then-teach `neutral`;
 reteach-from-scratch `fuzzy` (check its mistake row / review note first).
 
-Totals: 332 concepts (103 with attempt history + 229 paused) — aiefs 7 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 293 · fuzzy 29
+Totals: 332 concepts (103 with attempt history + 229 paused) — aiefs 7 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 292 · fuzzy 30
 
 ## AIEFS — living (updated by Clerk each session)
 
 | Concept | Type | Tag | Prereqs | Last evidenced | Evidence |
 | --- | --- | --- | --- | --- | --- |
+| Psychology of Money (Chapter 1) | benchmark | fuzzy |  | 2026-12-05 | Learning System/Reviews/Review — Psychology of Money (Chapter 1) — benchmark — 2026-12-05.md |
 | Psychology of Money (Introduction) — benchmark | benchmark | fuzzy |  | 2026-12-01 | Learning System/Reviews/Review — Psychology of Money (Introduction) — benchmark — 2026-12-01.md |
 | Modern Money Management Is New | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | Money Decisions Are Justified in the Moment | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | No One's Crazy (understand, don't judge) | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | Personal Experience Shapes Financial Beliefs | concept | neutral |  | 2026-11-24 | last reviewed 2026-11-24 |
-| Psychology of Money (Chapter 1) | benchmark | neutral |  | 2026-11-28 | last reviewed 2026-11-28 |
 | Psychology of Money (soft skill) | concept | neutral |  | 2026-11-24 | last reviewed 2026-11-24 |
 
 ## Paused — outside the AIE 80/20 sprint (archived 2026-11-11)

@@ -3998,12 +3998,21 @@
     },
     "Psychology of Money (Chapter 1)": {
       "type": "benchmark",
-      "attempts": [],
-      "interval_index": 0,
+      "attempts": [
+        {
+          "date": "2026-12-05",
+          "is_correct": false,
+          "result": "fail",
+          "q_type": "free-recall",
+          "hints": 0,
+          "level": "low"
+        }
+      ],
+      "interval_index": 1,
       "consecutive_correct": 0,
-      "consecutive_wrong": 0,
-      "last_reviewed": "2026-11-28",
-      "next_review": "2026-11-29",
+      "consecutive_wrong": 1,
+      "last_reviewed": "2026-12-05",
+      "next_review": "2026-12-12",
       "feynman": null
     },
     "Money Decisions Are Justified in the Moment": {

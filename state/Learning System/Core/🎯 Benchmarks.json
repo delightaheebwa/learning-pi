@@ -205,7 +205,45 @@
           "text": "The chapter holds that a decision can be wrong (misinformed, rotten marketing, misjudged consequences) AND still 'makes sense to them in that moment'. What does that double claim require of a mental model of money decisions — and what does it imply about disagreeing well?"
         }
       ],
-      "shots": []
+      "shots": [
+      {
+        "date": "2026-12-05",
+        "shot": 1,
+        "level": "low",
+        "results": [
+          {
+            "idx": 1,
+            "level": "low",
+            "result": "pass",
+            "confidence": null
+          },
+          {
+            "idx": 2,
+            "level": "low",
+            "result": "pass",
+            "confidence": null
+          },
+          {
+            "idx": 3,
+            "level": "low",
+            "result": "fail",
+            "confidence": null
+          },
+          {
+            "idx": 4,
+            "level": "low",
+            "result": "fail",
+            "confidence": null
+          },
+          {
+            "idx": 5,
+            "level": "low",
+            "result": "fail",
+            "confidence": "hunch"
+          }
+        ]
+      }
+      ]
     }
   }
 }
