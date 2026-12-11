@@ -31,3 +31,14 @@ The same sampling loop works at every scale — bigram, RNN, GPT — just with r
 
 - Karpathy, "The spelled-out intro to language modeling: building makemore" (Neural Networks: Zero to Hero, Lecture 2) — https://www.youtube.com/watch?v=PaCmpygFfXo
 - makemore repository: https://github.com/karpathy/makemore
+
+## Decoding strategies (added 2026-12-10)
+
+This loop is the *mechanism*; **how** the next token is chosen from `P(next token)` is a separate decision, and it is the whole content of decoding policy:
+
+- **Greedy** — take the argmax. No exploration, and it loops.
+- **Top-k** — keep the `k` most probable tokens, renormalise, sample. Fixes a **count**.
+- **Top-p / nucleus** — keep the smallest set whose cumulative probability reaches `p`, renormalise, sample. Fixes a **mass**, so the candidate set adapts to how sharp the distribution is.
+- **Beam search** — keep several whole prefixes, scored by summed log-probability; a sequence-level search rather than a per-step truncation.
+
+Full mechanism, contrasts and failure regimes: [[Decoding Strategies (top-k, top-p, beam)]]. The probability those strategies truncate is the product in [[Autoregressive Token-Sequence Probability]].

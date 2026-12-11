@@ -4044,6 +4044,136 @@
       "last_reviewed": "2026-12-02",
       "next_review": "2026-12-05",
       "feynman": null
+    },
+    "Complexity as the Design Limit (Ousterhout)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Attention Layer (decoder-only Transformer)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Residual Connection (gradient flow)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Autoregressive Token-Sequence Probability": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Generative vs Discriminative Models": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Decoding Strategies (top-k, top-p, beam)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Tool Use — Anatomy of a Call": {
+      "type": "procedure",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "RAG as a Workflow": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Capability-Reliability Gap": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Agent Memory Types": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Agent Three Layers (system, data, evals)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Workflow vs Agent vs Compound AI System": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Reflection & Multi-Agent Debate": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
     }
   },
   "meta": {

@@ -52,3 +52,7 @@ class WellBehavedModel(nn.Module):
 
 - Prerequisites: Training Loop Pattern, Backpropagation
 - Leads to: Optimizers (SGD, Adam, AdamW), Regularization Techniques
+
+## Related: the residual connection as the mitigation (added 2026-12-10)
+
+The standard architectural answer to the product-of-Jacobians problem is `y = x + f(x)`: the identity term makes `∂y/∂x = I + ∂f/∂x`, so early layers always receive a direct copy of the gradient instead of only the product through every block. That also lets a block learn "do nothing" as its default, which is why depth can be added safely. See [[Residual Connection (gradient flow)]].

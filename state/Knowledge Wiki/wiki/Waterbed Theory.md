@@ -38,3 +38,7 @@ The goal is not to eliminate complexity, but to **place it where it is most mana
 
 ## Sources
 - https://en.wikipedia.org/wiki/Waterbed_theory
+
+## Related framing (added 2026-12-10)
+
+Ousterhout's *A Philosophy of Software Design* (Ch. 1) reaches the same "you cannot eliminate it" conclusion from a different premise: the scarce resource is **our ability to understand the systems we are creating**, so complexity is whatever taxes comprehension and design buys runway rather than elimination. Where Waterbed Theory asks *where* complexity lands, that frame asks *which resource it spends* — see [[Complexity as the Design Limit (Ousterhout)]]. Both agree that "simplify until there is none" is not an available end state.

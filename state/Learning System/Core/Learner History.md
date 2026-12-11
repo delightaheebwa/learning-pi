@@ -1,4 +1,4 @@
-# Learner History — compact tutor context (generated 2026-12-05)
+# Learner History — compact tutor context (generated 2026-12-11)
 
 > **For models: read THIS file for learner background, not `Archive/`.**
 > One row per concept ever studied: strict `solid` / `neutral` / `fuzzy` tag +
@@ -14,19 +14,32 @@ Tag rules (strict): `solid` = 2+ consecutive passes, interval_index ≥ 2,
 Tutor use: build directly on `solid`; probe-then-teach `neutral`;
 reteach-from-scratch `fuzzy` (check its mistake row / review note first).
 
-Totals: 332 concepts (103 with attempt history + 229 paused) — aiefs 7 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 292 · fuzzy 30
+Totals: 345 concepts (116 with attempt history + 229 paused) — aiefs 20 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 305 · fuzzy 30
 
 ## AIEFS — living (updated by Clerk each session)
 
 | Concept | Type | Tag | Prereqs | Last evidenced | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| Psychology of Money (Chapter 1) | benchmark | fuzzy |  | 2026-12-05 | Learning System/Reviews/Review — Psychology of Money (Chapter 1) — benchmark — 2026-12-05.md |
+| Psychology of Money (Chapter 1) | benchmark | fuzzy |  | 2026-12-05 | last reviewed 2026-12-05 |
 | Psychology of Money (Introduction) — benchmark | benchmark | fuzzy |  | 2026-12-01 | Learning System/Reviews/Review — Psychology of Money (Introduction) — benchmark — 2026-12-01.md |
+| Agent Memory Types | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Agent Three Layers (system, data, evals) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Attention Layer (decoder-only Transformer) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Autoregressive Token-Sequence Probability | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Capability-Reliability Gap | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Complexity as the Design Limit (Ousterhout) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Decoding Strategies (top-k, top-p, beam) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Generative vs Discriminative Models | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Modern Money Management Is New | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | Money Decisions Are Justified in the Moment | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | No One's Crazy (understand, don't judge) | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | Personal Experience Shapes Financial Beliefs | concept | neutral |  | 2026-11-24 | last reviewed 2026-11-24 |
 | Psychology of Money (soft skill) | concept | neutral |  | 2026-11-24 | last reviewed 2026-11-24 |
+| RAG as a Workflow | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Reflection & Multi-Agent Debate | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Residual Connection (gradient flow) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Tool Use — Anatomy of a Call | procedure | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Workflow vs Agent vs Compound AI System | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 
 ## Paused — outside the AIE 80/20 sprint (archived 2026-11-11)
 
