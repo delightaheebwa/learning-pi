@@ -41,7 +41,7 @@ This is a **scope correction worth recording**: the residual connection buys tra
 
 ## Failure regime
 
-- **Not a fix for depth at any cost.** Residuels keep gradients flowing but do not create representational capacity; a very deep residual net can still underperform a shallower one on a task that never needed the depth.
+- **Not a fix for depth at any cost.** Residuals keep gradients flowing but do not create representational capacity; a very deep residual net can still underperform a shallower one on a task that never needed the depth.
 - **The identity path can dominate.** If the residual stream is much larger in magnitude than `f`'s contribution, the block's effect disappears into the sum — the same scale problem that motivates the pre-sublayer LayerNorm drawn on slides 42 and 56–59.
 - **Depth is cheap in parallel, not in context.** The slide-61 trade: `O(1)` sequential operations makes the stack trainable on GPUs, while `O(n²)` makes *long context* the thing that gets expensive. Adding depth and adding context are not the same purchase.
 - **Where it does not transfer:** the argument is about *optimisation of deep compositions*. It says nothing about non-compositional failure modes (bad data, a wrong loss), so "add a skip connection" is not a general repair.
