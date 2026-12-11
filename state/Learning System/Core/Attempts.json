@@ -1,5 +1,245 @@
 {
   "concepts": {
+    "The 20-Line Agent Core": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-03",
+      "next_review": "2026-12-06",
+      "feynman": null
+    },
+    "Event & Tagged Union (harness events)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-03",
+      "next_review": "2026-12-06",
+      "feynman": null
+    },
+    "Slots (fixed field storage)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-03",
+      "next_review": "2026-12-06",
+      "feynman": null
+    },
+    "Type Hints Are Not Enforced at Runtime": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-03",
+      "next_review": "2026-12-06",
+      "feynman": null
+    },
+    "pyproject.toml, Console Scripts & Click Entry Points": {
+      "type": "procedure",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-04",
+      "next_review": "2026-12-07",
+      "feynman": null
+    },
+    "YAML Frontmatter & the allowed-tools Gate": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-04",
+      "next_review": "2026-12-07",
+      "feynman": null
+    },
+    "Progressive Disclosure (skills tiers)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-04",
+      "next_review": "2026-12-07",
+      "feynman": null
+    },
+    "BaseSettings (env-backed settings)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-04",
+      "next_review": "2026-12-07",
+      "feynman": null
+    },
+    "Compaction Boundary (tool-call pairing)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-10",
+      "next_review": "2026-12-13",
+      "feynman": null
+    },
+    "Semaphore (concurrency limiter)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-04",
+      "next_review": "2026-12-07",
+      "feynman": null
+    },
+    "object.__setattr__ (frozen-object bypass)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Loop Verbs (Steer, Allow, Abort)": {
+      "type": "procedure",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-05",
+      "next_review": "2026-12-08",
+      "feynman": null
+    },
+    "Async Generator as a Two-Way Channel": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-05",
+      "next_review": "2026-12-08",
+      "feynman": null
+    },
+    "Awaitable Chain (call, coroutine, await, result)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-05",
+      "next_review": "2026-12-08",
+      "feynman": null
+    },
+    "Permission Resolver (deferred decision)": {
+      "type": "design",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-05",
+      "next_review": "2026-12-08",
+      "feynman": null
+    },
+    "Domain Entity vs Pydantic Model": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-05",
+      "next_review": "2026-12-08",
+      "feynman": null
+    },
+    "Sandbox as an Execution Boundary": {
+      "type": "design",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-06",
+      "next_review": "2026-12-09",
+      "feynman": null
+    },
+    "Protocol (structural typing)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-09",
+      "next_review": "2026-12-12",
+      "feynman": null
+    },
+    "Executor Seam & Backend Swap": {
+      "type": "design",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-10",
+      "next_review": "2026-12-13",
+      "feynman": null
+    },
+    "asyncio.Queue (typed mid-turn channel)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-09",
+      "next_review": "2026-12-12",
+      "feynman": null
+    },
+    "Context Engineering (four components)": {
+      "type": "design",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-10",
+      "next_review": "2026-12-13",
+      "feynman": null
+    },
+    "default_factory (fresh mutable defaults)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-10",
+      "next_review": "2026-12-13",
+      "feynman": null
+    },
+    "Subagent Fan-out (gather and budget)": {
+      "type": "design",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
+    "Single Flight (in-flight dedupe)": {
+      "type": "concept",
+      "attempts": [],
+      "interval_index": 0,
+      "consecutive_correct": 0,
+      "consecutive_wrong": 0,
+      "last_reviewed": "2026-12-11",
+      "next_review": "2026-12-14",
+      "feynman": null
+    },
     "What is the Shell": {
       "type": "concept",
       "attempts": [

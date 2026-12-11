@@ -21,6 +21,16 @@ The learner's chain (p. 6):
 - **Stage 4's sandbox is the actual safety boundary.** Everything before it is text; execution is where a mistake becomes an event. That is also why "the result returned to context" is a design decision and not a plumbing detail — it is an unsupervised string entering the model's prompt (see [[RAG as a Workflow]] for the same hazard on the retrieval side).
 - **Selection is the stage with no schema.** Stages 2–4 have formal checks; "which tool from the schema in route" is a judgement over natural-language descriptions, which is why tool *naming* and description quality move reliability more than people expect.
 
+## Enrichment 2026-12-11: what stage 4 actually is (build side)
+
+The learner's later notebook pages build the stage this anatomy leaves as one word. "Execute (sandboxed)" decomposes into three durable pieces, each with its own page:
+
+- **The execution boundary** — a sandbox changes *where* the command runs and what it can touch, and nothing about the model that proposed it. The isolation ladder (plain child process → container → syscall-level sandbox → microVM) is a strength/cost trade, not a safety prompt: [[Sandbox as an Execution Boundary]].
+- **The executor seam** — one place where the words "run this command" become a running process, holding a backend behind a stable interface, so the mode can be swapped under a running turn without the agent noticing: [[Executor Seam & Backend Swap]]. The `exec` interface itself is declared by a Protocol, not a base class: [[Protocol (structural typing)]].
+- **Authority vs execution** — *whether* a call may run is the permission resolver's decision ([[Permission Resolver (deferred decision)]]); *how* it runs is the executor's. Fusing them is how a harness ends up with a "sandbox" that is really a policy.
+
+One consequence for this page's table: stage 3 (Validate) and stage 4 (Execute) are **different kinds of gate**. Validation is a schema check on text and guarantees legality only; execution is where legality becomes consequence. A well-formed `GmailSendEmail` call is exactly the case that passes every check before stage 4 — the exfiltration channel in [[Agent Attack Surface]].
+
 ## ToolFormer: the model learning the anatomy itself
 
 The learner's ToolFormer note (p. 8):

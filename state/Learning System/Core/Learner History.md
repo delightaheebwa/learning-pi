@@ -14,7 +14,7 @@ Tag rules (strict): `solid` = 2+ consecutive passes, interval_index ≥ 2,
 Tutor use: build directly on `solid`; probe-then-teach `neutral`;
 reteach-from-scratch `fuzzy` (check its mistake row / review note first).
 
-Totals: 346 concepts (117 with attempt history + 229 paused) — aiefs 21 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 306 · fuzzy 30
+Totals: 370 concepts (141 with attempt history + 229 paused) — aiefs 45 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 330 · fuzzy 30
 
 ## AIEFS — living (updated by Clerk each session)
 
@@ -25,22 +25,46 @@ Totals: 346 concepts (117 with attempt history + 229 paused) — aiefs 21 · pau
 | Agent Attack Surface | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Agent Memory Types | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Agent Three Layers (system, data, evals) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Async Generator as a Two-Way Channel | concept | neutral |  | 2026-12-05 | last reviewed 2026-12-05 |
+| asyncio.Queue (typed mid-turn channel) | concept | neutral |  | 2026-12-09 | last reviewed 2026-12-09 |
 | Attention Layer (decoder-only Transformer) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Autoregressive Token-Sequence Probability | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Awaitable Chain (call, coroutine, await, result) | concept | neutral |  | 2026-12-05 | last reviewed 2026-12-05 |
+| BaseSettings (env-backed settings) | concept | neutral |  | 2026-12-04 | last reviewed 2026-12-04 |
 | Capability-Reliability Gap | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Compaction Boundary (tool-call pairing) | concept | neutral |  | 2026-12-10 | last reviewed 2026-12-10 |
 | Complexity as the Design Limit (Ousterhout) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Context Engineering (four components) | design | neutral |  | 2026-12-10 | last reviewed 2026-12-10 |
 | Decoding Strategies (top-k, top-p, beam) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| default_factory (fresh mutable defaults) | concept | neutral |  | 2026-12-10 | last reviewed 2026-12-10 |
+| Domain Entity vs Pydantic Model | concept | neutral |  | 2026-12-05 | last reviewed 2026-12-05 |
+| Event & Tagged Union (harness events) | concept | neutral |  | 2026-12-03 | last reviewed 2026-12-03 |
+| Executor Seam & Backend Swap | design | neutral |  | 2026-12-10 | last reviewed 2026-12-10 |
 | Generative vs Discriminative Models | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Loop Verbs (Steer, Allow, Abort) | procedure | neutral |  | 2026-12-05 | last reviewed 2026-12-05 |
 | Modern Money Management Is New | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | Money Decisions Are Justified in the Moment | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | No One's Crazy (understand, don't judge) | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
+| object.__setattr__ (frozen-object bypass) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Permission Resolver (deferred decision) | design | neutral |  | 2026-12-05 | last reviewed 2026-12-05 |
 | Personal Experience Shapes Financial Beliefs | concept | neutral |  | 2026-11-24 | last reviewed 2026-11-24 |
+| Progressive Disclosure (skills tiers) | concept | neutral |  | 2026-12-04 | last reviewed 2026-12-04 |
+| Protocol (structural typing) | concept | neutral |  | 2026-12-09 | last reviewed 2026-12-09 |
 | Psychology of Money (soft skill) | concept | neutral |  | 2026-11-24 | last reviewed 2026-11-24 |
+| pyproject.toml, Console Scripts & Click Entry Points | procedure | neutral |  | 2026-12-04 | last reviewed 2026-12-04 |
 | RAG as a Workflow | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Reflection & Multi-Agent Debate | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Residual Connection (gradient flow) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Sandbox as an Execution Boundary | design | neutral |  | 2026-12-06 | last reviewed 2026-12-06 |
+| Semaphore (concurrency limiter) | concept | neutral |  | 2026-12-04 | last reviewed 2026-12-04 |
+| Single Flight (in-flight dedupe) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Slots (fixed field storage) | concept | neutral |  | 2026-12-03 | last reviewed 2026-12-03 |
+| Subagent Fan-out (gather and budget) | design | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| The 20-Line Agent Core | concept | neutral |  | 2026-12-03 | last reviewed 2026-12-03 |
 | Tool Use — Anatomy of a Call | procedure | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Type Hints Are Not Enforced at Runtime | concept | neutral |  | 2026-12-03 | last reviewed 2026-12-03 |
 | Workflow vs Agent vs Compound AI System | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| YAML Frontmatter & the allowed-tools Gate | concept | neutral |  | 2026-12-04 | last reviewed 2026-12-04 |
 
 ## Paused — outside the AIE 80/20 sprint (archived 2026-11-11)
 
