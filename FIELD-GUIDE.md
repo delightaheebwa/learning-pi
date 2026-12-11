@@ -28,7 +28,7 @@ A practical guide to running your spaced-repetition learning system from the pi 
 | `/lesson` | Run the next curriculum lesson, in sequence within the phase. |
 | `/continue` | Resume a paused lesson at its next unresolved attack. Scout gathers the resume context. |
 | `/pause` | Stop cleanly. It writes a partial lesson file and banks progress through Clerk. |
-| `/review` | Run a spaced-repetition review. Review Scout builds a queue of up to 5 concepts, and review-clerk persists the results. |
+| `/review` | Run a spaced-repetition review. Review Scout builds a queue of up to 10 concepts, and review-clerk persists the results. |
 | `/solo` | Run a closed-book check with no AI help. Review Scout builds the queue, and the gate withholds teaching and hints. Attempts are recorded as `mode:"solo"` to feed the independence gate. |
 | `/read <source>` | Run a reading session. Attach the source text, get a benchmark brief, then free recall and a quoted model diagnosis. |
 | `/critique [topic-or-source]` | Bring your own-words model, or a source excerpt plus your interrogation. Get one quoted diagnosis: right, wrong, vague, missing, overreach, weak test. No rewrite, no triage, no attacks, no clone. Good turns capture both versions and ingest the concepts. |
@@ -79,7 +79,7 @@ A review runs in this order.
 
 1. Review Scout runs first. It reads your learner state in one bundle and builds the queue.
 
-2. The queue holds up to 2 due mistakes at priority and 3 due concepts, shuffled. It uses composite scenarios when the queue is large.
+2. The queue holds up to 10 slots: 2 for due mistakes at priority, the rest for due concepts, shuffled. It uses composite scenarios when the queue is large.
 
 3. Answer the questions. Answers may be terse. The 3-line qualitative trace is required: cue, then mechanism, then direction or extreme. Phrases and keywords work, and length is never graded. The teach-the-clone item's explanation must carry a failure regime.
 

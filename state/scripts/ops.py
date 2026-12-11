@@ -164,6 +164,9 @@ BENCHMARK_LEDGER_PATH = "Learning System/Core/🎯 Benchmarks.json"
 # queue must not fall back to due mistakes/reviews: the just-read session's
 # benchmark belongs to that review and has not been seeded yet.
 READ_CLOSE_TTL = timedelta(hours=6)
+# Review-session queue cap: the first 2 slots take due mistakes, the rest take
+# due reviews from Attempts.json. `--slots N` overrides it for one run.
+DEFAULT_REVIEW_SLOTS = 10
 ACTIVE_HEADER = ("| Concept | Track | Type | Status | Source | Last Reviewed | "
                  "Next Review | Last Q Type | Open Question |")
 ACTIVE_SEP = "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
@@ -1093,7 +1096,7 @@ def _read_close_blocker() -> dict | None:
     return None
 
 
-def _build_queue(track: str, day: date, slots: int = 5) -> dict:
+def _build_queue(track: str, day: date, slots: int = DEFAULT_REVIEW_SLOTS) -> dict:
     """Compute the deterministic review queue and return the payload dict."""
     data, _ = _load_attempts()
     attempts = data.get("concepts", {})
@@ -1222,7 +1225,7 @@ def _build_queue(track: str, day: date, slots: int = 5) -> dict:
     }
 
 
-def do_queue(track: str, day: date, slots: int = 5, as_json: bool = False,
+def do_queue(track: str, day: date, slots: int = DEFAULT_REVIEW_SLOTS, as_json: bool = False,
              digest_path: str = None) -> None:
     payload = _build_queue(track, day, slots)
 
@@ -1928,13 +1931,13 @@ def main() -> None:
         track = next((t for t in rest if not t.startswith("--")), "aiefs")
         if "--review" in rest:
             do_bundle("Learning System/Core/💡 Learning Profile.md")
-            do_queue(track, date.today(), 5)
+            do_queue(track, date.today(), DEFAULT_REVIEW_SLOTS)
         else:
             do_state(track)
     elif cmd == "queue":
         track = next((t for t in rest if not t.startswith("--")), "aiefs")
         day = date.today()
-        slots = 5
+        slots = DEFAULT_REVIEW_SLOTS
         as_json = False
         digest_path = None
         i = 0

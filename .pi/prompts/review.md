@@ -13,7 +13,7 @@ If the digest carries a non-null `blocked`, stop before composing anything and r
 
 ## Compose the batch
 
-When the digest's queue carries a `benchmark` entry, ask only that session's current shot: the five ledger questions whose level matches the entry's `benchmark_level` (`low` at +1d, `mid` at +1w, `high` at +1m). Skip the normal five-slot batch, composite scenarios, decoys, perturbations, and clones; due mistakes and reviews wait for the next non-benchmark session. At most one benchmark session per review. A shot opens directly with its five level-band questions; no free-recall dump precedes it. A `due_kind:"mistake"` benchmark entry is a missed question returning on a non-benchmark day: ask only its `benchmark_miss_questions`; no shot and no ladder advance.
+When the digest's queue carries a `benchmark` entry, ask only that session's current shot: the five ledger questions whose level matches the entry's `benchmark_level` (`low` at +1d, `mid` at +1w, `high` at +1m). Skip the normal ten-slot batch, composite scenarios, decoys, perturbations, and clones; due mistakes and reviews wait for the next non-benchmark session. At most one benchmark session per review. A shot opens directly with its five level-band questions; no free-recall dump precedes it. A `due_kind:"mistake"` benchmark entry is a missed question returning on a non-benchmark day: ask only its `benchmark_miss_questions`; no shot and no ladder advance.
 
 Reviews test cue selection and transfer, not recognition. Use unlabeled, interleaved items with a 3-line qualitative trace: cue and principle, mechanism or knob turn, then direction and extreme check. Terse and keyword lines are the default. Form is never graded; content is. All three lines are still required.
 

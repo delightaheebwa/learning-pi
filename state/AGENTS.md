@@ -52,7 +52,7 @@ remotes, or commands. The old text stays in git history.
   consecutive passes, and loses 1 on a fail.
 - `🧯 Mistakes.md` is the priority queue. Each item moves from `active` to
   `review` to `graduated`.
-- Review queues default to 5 slots. The first 2 slots take due mistakes, then
+- Review queues default to 10 slots. The first 2 slots take due mistakes, then
   due reviews fill the rest. A same-Source adjacency guard and question-type
   alternation apply. A due benchmark shot is the session's only batch: it asks
   the five questions of its current shot, and due mistakes and reviews wait for

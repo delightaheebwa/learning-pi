@@ -146,7 +146,7 @@ If the digest carries a non-null `blocked`, stop and report it. A reading sessio
 
 ### Step 3: Use the queue verbatim
 
-The digest's `queue` is the queue. Use it verbatim. Do not rebuild, re-sort, re-filter, or re-derive it. Fewer than 5 entries is normal.
+The digest's `queue` is the queue. Use it verbatim. Do not rebuild, re-sort, re-filter, or re-derive it. Fewer than 10 entries is normal.
 
 Before asking an entry, check its prerequisites under P1.3. Run `python3 scripts/ops.py prereqs "<concept>"`. If `blocks` is true, re-derive the fuzzy prerequisite first and defer the downstream item.
 
