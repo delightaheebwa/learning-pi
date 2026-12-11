@@ -29,7 +29,7 @@ The learner's later notebook pages build the stage this anatomy leaves as one wo
 - **The executor seam** — one place where the words "run this command" become a running process, holding a backend behind a stable interface, so the mode can be swapped under a running turn without the agent noticing: [[Executor Seam & Backend Swap]]. The `exec` interface itself is declared by a Protocol, not a base class: [[Protocol (structural typing)]].
 - **Authority vs execution** — *whether* a call may run is the permission resolver's decision ([[Permission Resolver (deferred decision)]]); *how* it runs is the executor's. Fusing them is how a harness ends up with a "sandbox" that is really a policy.
 
-One consequence for this page's table: stage 3 (Validate) and stage 4 (Execute) are **different kinds of gate**. Validation is a schema check on text and guarantees legality only; execution is where legality becomes consequence. A well-formed `GmailSendEmail` call is exactly the case that passes every check before stage 4 — the exfiltration channel in [[Agent Attack Surface]].
+One consequence for this page's table: stage 3 (Validate) and stage 4 (Execute) are **different kinds of gate**. Validation is a schema check on text and guarantees legality only; execution is where legality becomes consequence. A well-formed `GmailSendEmail` call is exactly the case that passes every check before stage 4 — the exfiltration channel in [[Agent Attack Surface (fragmentary, 2026-12-10)]].
 
 ## ToolFormer: the model learning the anatomy itself
 

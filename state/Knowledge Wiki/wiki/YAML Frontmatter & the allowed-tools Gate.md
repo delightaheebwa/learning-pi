@@ -16,7 +16,7 @@
 - It is **checked**, which is the only reason it is worth writing. A list with no enforcement point is documentation that reads like a control.
 - It **narrows** the agent's action space per file: a persona can be limited to git commands, an explorer to reads (see [[Subagent Fan-out (gather and budget)]]).
 
-This is the same authority question as [[Tool Use — Anatomy of a Call]] and [[Agent Attack Surface]]: what an agent may do is a property of its configuration, not of its prompt's tone.
+This is the same authority question as [[Tool Use — Anatomy of a Call]] and [[Agent Attack Surface (fragmentary, 2026-12-10)]]: what an agent may do is a property of its configuration, not of its prompt's tone.
 
 ## Failure regime
 

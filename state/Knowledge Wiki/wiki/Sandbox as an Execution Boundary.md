@@ -36,7 +36,7 @@ Applying the definition here: the executor is the single place where "run this c
 
 - **Prompt-level "safety".** Asking the model to be careful changes the predictor, which is exactly what the note says the sandbox does not do. A model cannot be the boundary its own commands run inside.
 - **A container that mounts the workspace read-write.** The boundary is nominal: the process has the same files with the same rights, only a different PID namespace.
-- **A sandbox with network left open.** Exfiltration needs one outbound call; isolation that permits it bounds nothing that matters (see [[Agent Attack Surface]]).
+- **A sandbox with network left open.** Exfiltration needs one outbound call; isolation that permits it bounds nothing that matters (see [[Agent Attack Surface (fragmentary, 2026-12-10)]]).
 - **Per-mode call sites.** If each mode is threaded through the callers, adding the fourth rung costs a refactor of everything — the ladder is no longer a ladder.
 - **Assuming a child process is a sandbox.** It is the rung with the least isolation and the most surprising failures (shared env, shared cwd, shared credentials).
 
