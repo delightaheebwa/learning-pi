@@ -14,7 +14,7 @@ Tag rules (strict): `solid` = 2+ consecutive passes, interval_index ≥ 2,
 Tutor use: build directly on `solid`; probe-then-teach `neutral`;
 reteach-from-scratch `fuzzy` (check its mistake row / review note first).
 
-Totals: 370 concepts (141 with attempt history + 229 paused) — aiefs 45 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 330 · fuzzy 30
+Totals: 374 concepts (145 with attempt history + 229 paused) — aiefs 49 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 334 · fuzzy 30
 
 ## AIEFS — living (updated by Clerk each session)
 
@@ -27,6 +27,7 @@ Totals: 370 concepts (141 with attempt history + 229 paused) — aiefs 45 · pau
 | Agent Three Layers (system, data, evals) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Async Generator as a Two-Way Channel | concept | neutral |  | 2026-12-05 | last reviewed 2026-12-05 |
 | asyncio.Queue (typed mid-turn channel) | concept | neutral |  | 2026-12-09 | last reviewed 2026-12-09 |
+| asyncio.run (event loop lifecycle) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Attention Layer (decoder-only Transformer) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Autoregressive Token-Sequence Probability | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Awaitable Chain (call, coroutine, await, result) | concept | neutral |  | 2026-12-05 | last reviewed 2026-12-05 |
@@ -46,6 +47,7 @@ Totals: 370 concepts (141 with attempt history + 229 paused) — aiefs 45 · pau
 | Money Decisions Are Justified in the Moment | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | No One's Crazy (understand, don't judge) | concept | neutral |  | 2026-12-02 | last reviewed 2026-12-02 |
 | object.__setattr__ (frozen-object bypass) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Parallel Remote Agent Isolation (container and branch) | design | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Permission Resolver (deferred decision) | design | neutral |  | 2026-12-05 | last reviewed 2026-12-05 |
 | Personal Experience Shapes Financial Beliefs | concept | neutral |  | 2026-11-24 | last reviewed 2026-11-24 |
 | Progressive Disclosure (skills tiers) | concept | neutral |  | 2026-12-04 | last reviewed 2026-12-04 |
@@ -54,6 +56,7 @@ Totals: 370 concepts (141 with attempt history + 229 paused) — aiefs 45 · pau
 | pyproject.toml, Console Scripts & Click Entry Points | procedure | neutral |  | 2026-12-04 | last reviewed 2026-12-04 |
 | RAG as a Workflow | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Reflection & Multi-Agent Debate | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
+| Remote Agent Swarm (headless execution) | design | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Residual Connection (gradient flow) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Sandbox as an Execution Boundary | design | neutral |  | 2026-12-06 | last reviewed 2026-12-06 |
 | Semaphore (concurrency limiter) | concept | neutral |  | 2026-12-04 | last reviewed 2026-12-04 |
@@ -63,6 +66,7 @@ Totals: 370 concepts (141 with attempt history + 229 paused) — aiefs 45 · pau
 | The 20-Line Agent Core | concept | neutral |  | 2026-12-03 | last reviewed 2026-12-03 |
 | Tool Use — Anatomy of a Call | procedure | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Type Hints Are Not Enforced at Runtime | concept | neutral |  | 2026-12-03 | last reviewed 2026-12-03 |
+| Webhook (inbound trigger URL) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Workflow vs Agent vs Compound AI System | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | YAML Frontmatter & the allowed-tools Gate | concept | neutral |  | 2026-12-04 | last reviewed 2026-12-04 |
 
