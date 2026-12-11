@@ -14,7 +14,7 @@ Tag rules (strict): `solid` = 2+ consecutive passes, interval_index ≥ 2,
 Tutor use: build directly on `solid`; probe-then-teach `neutral`;
 reteach-from-scratch `fuzzy` (check its mistake row / review note first).
 
-Totals: 345 concepts (116 with attempt history + 229 paused) — aiefs 20 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 305 · fuzzy 30
+Totals: 346 concepts (117 with attempt history + 229 paused) — aiefs 21 · paused 96 · swe 17 · aie 212 · solid 10 · neutral 306 · fuzzy 30
 
 ## AIEFS — living (updated by Clerk each session)
 
@@ -22,6 +22,7 @@ Totals: 345 concepts (116 with attempt history + 229 paused) — aiefs 20 · pau
 | --- | --- | --- | --- | --- | --- |
 | Psychology of Money (Chapter 1) | benchmark | fuzzy |  | 2026-12-05 | last reviewed 2026-12-05 |
 | Psychology of Money (Introduction) — benchmark | benchmark | fuzzy |  | 2026-12-01 | Learning System/Reviews/Review — Psychology of Money (Introduction) — benchmark — 2026-12-01.md |
+| Agent Attack Surface | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Agent Memory Types | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Agent Three Layers (system, data, evals) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
 | Attention Layer (decoder-only Transformer) | concept | neutral |  | 2026-12-11 | last reviewed 2026-12-11 |
