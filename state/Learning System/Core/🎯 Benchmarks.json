@@ -120,6 +120,43 @@
               "confidence": null
             }
           ]
+        },
+        {
+          "date": "2026-12-12",
+          "shot": 2,
+          "level": "mid",
+          "results": [
+            {
+              "idx": 6,
+              "level": "mid",
+              "result": "pass",
+              "confidence": "sure"
+            },
+            {
+              "idx": 7,
+              "level": "mid",
+              "result": "pass",
+              "confidence": "sure"
+            },
+            {
+              "idx": 8,
+              "level": "mid",
+              "result": "pass",
+              "confidence": "sure"
+            },
+            {
+              "idx": 9,
+              "level": "mid",
+              "result": "pass",
+              "confidence": "sure"
+            },
+            {
+              "idx": 10,
+              "level": "mid",
+              "result": "pass",
+              "confidence": "sure"
+            }
+          ]
         }
       ]
     },
